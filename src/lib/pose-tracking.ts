@@ -3,13 +3,22 @@
 
 export type Landmark = { x: number; y: number; z?: number; visibility?: number };
 
-/** Angle at joint b formed by a→b→c, in degrees 0–180 (Math.atan2 method). */
+/**
+ * Angle at joint b formed by a→b→c, in degrees 0–180.
+ * Uses full 3D vectors (x, y, z) so that depth is included. From a front-facing
+ * camera, an arm that points toward the lens shortens in x/y and would look bent
+ * even when it is straight. Pass MediaPipe *world* landmarks (meters, body-centered)
+ * so the depth values are on the same scale as x and y.
+ */
 export function calculateAngle(a: Landmark, b: Landmark, c: Landmark): number {
-  const radians =
-    Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(a.y - b.y, a.x - b.x);
-  let angle = Math.abs((radians * 180) / Math.PI);
-  if (angle > 180) angle = 360 - angle;
-  return Math.round(angle);
+  const bax = a.x - b.x, bay = a.y - b.y, baz = (a.z ?? 0) - (b.z ?? 0);
+  const bcx = c.x - b.x, bcy = c.y - b.y, bcz = (c.z ?? 0) - (b.z ?? 0);
+  const dot = bax * bcx + bay * bcy + baz * bcz;
+  const magA = Math.hypot(bax, bay, baz);
+  const magC = Math.hypot(bcx, bcy, bcz);
+  if (magA === 0 || magC === 0) return NaN;
+  const cos = Math.min(1, Math.max(-1, dot / (magA * magC)));
+  return Math.round((Math.acos(cos) * 180) / Math.PI);
 }
 
 /** Standard 33-point pose skeleton connections. */
@@ -33,14 +42,15 @@ export function angleFromTriple(
   const left = vis(a) && vis(b) && vis(c);
   const rightIdx = [a + 1, b + 1, c + 1] as const;
   const right = rightIdx.every(vis);
-  if (left && right) {
-    return Math.round(
-      (calculateAngle(lm[a], lm[b], lm[c]) +
-        calculateAngle(lm[rightIdx[0]], lm[rightIdx[1]], lm[rightIdx[2]])) / 2,
-    );
-  }
-  if (left) return calculateAngle(lm[a], lm[b], lm[c]);
-  if (right) return calculateAngle(lm[rightIdx[0]], lm[rightIdx[1]], lm[rightIdx[2]]);
+  const leftAngle = left ? calculateAngle(lm[a], lm[b], lm[c]) : NaN;
+  const rightAngle = right
+    ? calculateAngle(lm[rightIdx[0]], lm[rightIdx[1]], lm[rightIdx[2]])
+    : NaN;
+  const hasL = Number.isFinite(leftAngle);
+  const hasR = Number.isFinite(rightAngle);
+  if (hasL && hasR) return Math.round((leftAngle + rightAngle) / 2);
+  if (hasL) return leftAngle;
+  if (hasR) return rightAngle;
   return null;
 }
 
@@ -77,8 +87,11 @@ export function drawSkeleton(canvas: HTMLCanvasElement, lm: Landmark[] | null) {
   }
 }
 
+/** One detected frame: image landmarks (for drawing) and world landmarks (for angles). */
+export type PoseFrame = { image: Landmark[]; world: Landmark[] };
+
 export type PoseTracker = {
-  detect: (video: HTMLVideoElement, timestampMs: number) => Landmark[] | null;
+  detect: (video: HTMLVideoElement, timestampMs: number) => PoseFrame | null;
 };
 
 /** Loads the pose model once, in the browser only. GPU first, CPU fallback. */
@@ -111,7 +124,10 @@ export async function loadPoseTracker(): Promise<PoseTracker> {
   return {
     detect: (video, timestampMs) => {
       const res = landmarker.detectForVideo(video, timestampMs);
-      return (res.landmarks?.[0] as Landmark[] | undefined) ?? null;
+      const image = res.landmarks?.[0] as Landmark[] | undefined;
+      const world = res.worldLandmarks?.[0] as Landmark[] | undefined;
+      if (!image || !world) return null;
+      return { image, world };
     },
   };
 }

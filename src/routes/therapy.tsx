@@ -9,7 +9,7 @@ import {
   angleFromTriple,
   drawSkeleton,
   loadPoseTracker,
-  type Landmark,
+  type PoseFrame,
   type PoseTracker,
 } from "@/lib/pose-tracking";
 
@@ -182,14 +182,15 @@ function TherapyHub() {
       }
 
       const now = performance.now();
-      const lm: Landmark[] | null = tracker.detect(v, now);
-      drawSkeleton(c, lm);
+      const frame: PoseFrame | null = tracker.detect(v, now);
+      drawSkeleton(c, frame?.image ?? null);
 
       let next: Reading;
-      if (!lm) {
+      if (!frame) {
         next = { angle: null, kind: "info", msg: "Step back so your upper body is in view." };
       } else {
-        const a = angleFromTriple(lm, ex.joints);
+        // Angles use world landmarks (3D, meters) so depth is included.
+        const a = angleFromTriple(frame.world, ex.joints);
         if (a === null) {
           next = { angle: null, kind: "info", msg: "Make sure the joints for this exercise are visible." };
         } else if (a >= ex.targetAbove) {

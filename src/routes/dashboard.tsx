@@ -63,14 +63,14 @@ function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       {/* Avatar greeting */}
-      <section className="rounded-xl bg-navy text-navy-foreground p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+      <section className="rounded-2xl bg-secondary text-navy border border-border p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
         <div className="rounded-lg bg-card p-3 shrink-0">
           <AvatarFigure skin={equippedSkin} size={230} />
         </div>
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold text-navy-foreground/85">Good morning</p>
+          <p className="text-sm font-semibold text-teal">Good morning</p>
           <h1 className="mt-1 text-3xl sm:text-4xl font-bold">Welcome back to your plan</h1>
-          <p className="mt-2 text-base sm:text-lg text-navy-foreground/85">
+          <p className="mt-2 text-base sm:text-lg text-muted-foreground">
             Parker is right here with you. Let's take today gently — one step at a time.
           </p>
         </div>
@@ -116,7 +116,7 @@ function Dashboard() {
             const isDone = done[task.id];
             const highlighted = recommendedId === task.id;
             const isMovement = task.id === "movement";
-            const rowClass = `flex items-center gap-4 rounded-xl px-3 py-4 sm:px-4 transition ${
+            const rowClass = `flex items-center gap-4 rounded-full px-3 py-4 sm:px-4 transition ${
               highlighted ? "bg-amber/10" : "hover:bg-secondary/60"
             }`;
             const box = (

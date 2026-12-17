@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { OnboardingWizard } from "@/components/OnboardingWizard";
+import { ONBOARD_FLAG } from "@/components/ParkerChat";
 import { Activity, ClipboardCheck, Trophy, ArrowRight } from "lucide-react";
 import heroLogo from "@/assets/vitamove-logo.png";
 
@@ -20,6 +21,19 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [open, setOpen] = useState(false);
 
+  // Parker's "Begin Onboarding" shortcut sets a flag and navigates here.
+  useEffect(() => {
+    const start = () => {
+      if (sessionStorage.getItem(ONBOARD_FLAG)) {
+        sessionStorage.removeItem(ONBOARD_FLAG);
+        setOpen(true);
+      }
+    };
+    start();
+    window.addEventListener("vitamove:onboard", start);
+    return () => window.removeEventListener("vitamove:onboard", start);
+  }, []);
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <section className="grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center py-12 sm:py-20 border-b border-border">
@@ -36,7 +50,7 @@ function Index() {
             <Button
               size="lg"
               onClick={() => setOpen(true)}
-              className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-md"
+              className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-full"
             >
               Start onboarding
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -45,7 +59,7 @@ function Index() {
               asChild
               size="lg"
               variant="outline"
-              className="text-lg font-semibold px-7 py-6 rounded-md border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
+              className="text-lg font-semibold px-7 py-6 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
             >
               <Link to="/dashboard">Go to dashboard</Link>
             </Button>

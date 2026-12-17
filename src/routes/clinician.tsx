@@ -131,7 +131,7 @@ function ClinicianPage() {
               <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2.5 py-0.5 text-sm font-semibold">Treatment Window Optimization Active</span>
             </p>
           </div>
-          <button className="inline-flex items-center gap-2 rounded-xl bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
+          <button className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
             <Download className="h-5 w-5" /> Export Clinical Report to Secure EMR
           </button>
         </div>

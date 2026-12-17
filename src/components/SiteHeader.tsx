@@ -8,7 +8,7 @@ export function SiteHeader() {
   const { stars, equippedSkin } = useWellness();
   return (
     <header className="sticky top-0 z-50 flex flex-col">
-      <div className="bg-navy text-navy-foreground text-center px-4 py-2 text-[0.95rem] font-medium">
+      <div className="bg-secondary text-navy text-center px-4 py-2 text-[0.95rem] font-medium border-b border-border">
         Disclaimer: VitaMove is a supportive wellness tool. It does not replace
         professional medical care.
       </div>
@@ -43,11 +43,11 @@ export function SiteHeader() {
             </div>
             <div
               key={stars}
-              className="flex items-center gap-2 rounded-full bg-amber px-3 sm:px-4 py-2 animate-scale-in"
+              className="flex items-center gap-2 rounded-full bg-card border border-border px-3 sm:px-4 py-2 animate-scale-in"
               aria-label={`${stars} wellness stars`}
             >
-              <Star className="h-5 w-5 fill-navy text-navy" aria-hidden />
-              <span className="text-base font-bold text-amber-foreground whitespace-nowrap tabular-nums">
+              <Star className="h-5 w-5 fill-star text-star" aria-hidden />
+              <span className="text-base font-bold text-navy whitespace-nowrap tabular-nums">
                 <span className="hidden sm:inline">Wellness Stars: </span>
                 {stars}
                 <span className="sm:hidden"> ★</span>
@@ -72,13 +72,13 @@ export function SiteHeader() {
               activeOptions={{ exact: item.to === "/" }}
               className={
                 item.highlight
-                  ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold  hover:bg-amber/90 transition"
-                  : "px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
+                  ? "px-4 py-2 rounded-full bg-amber text-amber-foreground font-bold  hover:bg-amber/90 transition"
+                  : "px-4 py-2 rounded-full text-navy hover:bg-secondary transition"
               }
               activeProps={{
                 className: item.highlight
-                  ? "px-4 py-2 rounded-lg bg-navy text-navy-foreground font-bold"
-                  : "px-4 py-2 rounded-lg bg-navy text-navy-foreground",
+                  ? "px-4 py-2 rounded-full bg-navy text-navy-foreground font-bold"
+                  : "px-4 py-2 rounded-full bg-navy text-navy-foreground",
               }}
             >
               {item.label}

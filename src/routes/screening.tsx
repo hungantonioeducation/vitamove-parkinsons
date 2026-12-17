@@ -77,7 +77,7 @@ function RiskScreener() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl bg-card border border-border p-8 shadow-sm">
+      <div className="rounded-lg bg-card border border-border p-8">
         <div className="flex items-center gap-3">
           <Heart className="h-7 w-7 text-leaf" />
           <h3 className="text-2xl font-bold text-navy">Screening Complete</h3>
@@ -116,7 +116,7 @@ function RiskScreener() {
   }
 
   return (
-    <div className="rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-sm">
+    <div className="rounded-lg bg-card border border-border p-6 sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <div className="text-base font-semibold text-muted-foreground">
           Question {step + 1} of {total}
@@ -268,7 +268,7 @@ function FingerTapGame() {
   const rightCount = taps.filter((t) => t.side === "R").length;
 
   return (
-    <div className="rounded-2xl bg-card border border-border p-6 shadow-sm">
+    <div className="rounded-lg bg-card border border-border p-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h3 className="text-2xl font-bold text-navy">
@@ -289,7 +289,7 @@ function FingerTapGame() {
           onClick={() => tap("L")}
           disabled={!running}
           aria-label="Left tap"
-          className="aspect-[3/2] rounded-2xl bg-navy text-navy-foreground text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition shadow-lg"
+          className="aspect-[3/2] rounded-lg bg-navy text-navy-foreground text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition"
         >
           LEFT
           <div className="mt-2 text-2xl font-bold text-amber tabular-nums">
@@ -300,7 +300,7 @@ function FingerTapGame() {
           onClick={() => tap("R")}
           disabled={!running}
           aria-label="Right tap"
-          className="aspect-[3/2] rounded-2xl bg-leaf text-white text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition shadow-lg"
+          className="aspect-[3/2] rounded-lg bg-leaf text-white text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition"
         >
           RIGHT
           <div className="mt-2 text-2xl font-bold text-amber tabular-nums">
@@ -346,7 +346,7 @@ function ScreeningHub() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-12">
       <header>
-        <div className="inline-flex items-center gap-2 rounded-full bg-leaf/15 text-leaf px-3 py-1 text-sm font-bold uppercase tracking-wide">
+        <div className="inline-flex items-center gap-2 rounded-full bg-leaf/15 text-leaf px-3 py-1 text-sm font-bold">
           <Heart className="h-4 w-4" />
           Gentle Check-In
         </div>

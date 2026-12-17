@@ -42,7 +42,7 @@ function CommunityPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
       <header>
-        <div className="text-xs uppercase tracking-wider font-bold text-leaf">Community Hub</div>
+        <div className="text-xs font-bold text-leaf">Community Hub</div>
         <h1 className="text-3xl sm:text-4xl font-bold text-navy mt-1">You're not moving alone.</h1>
         <p className="mt-2 text-base text-muted-foreground max-w-2xl">
           Cheer on fellow members and share what's working. Every kind word earns Wellness Stars.
@@ -71,7 +71,7 @@ function CommunityPage() {
 
       {/* Banner */}
       {banner && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[80] max-w-xl w-[calc(100vw-2rem)] rounded-2xl bg-amber text-amber-foreground border-2 border-navy shadow-2xl px-5 py-4 flex items-center gap-3 animate-scale-in">
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[80] max-w-xl w-[calc(100vw-2rem)] rounded-lg bg-amber text-amber-foreground border-2 border-navy px-5 py-4 flex items-center gap-3 animate-scale-in">
           <PartyPopper className="h-6 w-6 shrink-0" />
           <p className="text-base font-semibold">{banner}</p>
         </div>
@@ -96,8 +96,8 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
   };
 
   return (
-    <section className="rounded-2xl border border-border bg-card overflow-hidden">
-      <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-3 bg-secondary/60 text-sm font-bold text-navy uppercase tracking-wide">
+    <section className="rounded-lg border border-border bg-card overflow-hidden">
+      <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-3 bg-secondary/60 text-sm font-bold text-navy">
         <span>Rank</span>
         <span>Member</span>
         <span className="hidden sm:block">Streak</span>
@@ -128,7 +128,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
               <Flame className="h-5 w-5" /> {m.streak}d
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 font-bold text-navy tabular-nums">
-              <Star className="h-5 w-5 fill-amber text-amber" /> {m.stars}
+              <Star className="h-5 w-5 fill-star text-star" /> {m.stars}
             </span>
             <button
               onClick={() => encourage(m)}
@@ -162,7 +162,7 @@ function Circles() {
 
   return (
     <section className="space-y-4">
-      <form onSubmit={submit} className="rounded-2xl border-2 border-navy bg-card p-4 space-y-3">
+      <form onSubmit={submit} className="rounded-lg border-2 border-navy bg-card p-4 space-y-3">
         <div className="flex items-center gap-3">
           <AvatarFigure skin={equippedSkin} size={64} showHalo={false} />
           <label htmlFor="post" className="font-bold text-navy">Share with your circle</label>
@@ -190,7 +190,7 @@ function Circles() {
         {posts.map((p) => (
           <li
             key={p.id}
-            className={`rounded-2xl border border-border bg-card p-4 flex gap-4 ${p.isNew ? "animate-scale-in border-leaf" : ""}`}
+            className={`rounded-lg border border-border bg-card p-4 flex gap-4 ${p.isNew ? "animate-scale-in border-leaf" : ""}`}
           >
             <div className="h-14 w-14 rounded-full bg-secondary border-2 border-navy flex items-center justify-center overflow-hidden shrink-0">
               <AvatarFigure size={64} skin={p.skin} showHalo={false} />

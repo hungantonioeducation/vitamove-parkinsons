@@ -63,12 +63,12 @@ function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       {/* Avatar greeting */}
-      <section className="rounded-3xl bg-gradient-to-br from-navy to-[oklch(0.32_0.1_260)] text-navy-foreground p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center gap-6">
-        <div className="rounded-2xl bg-card p-3 shrink-0">
+      <section className="rounded-xl bg-navy text-navy-foreground p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+        <div className="rounded-lg bg-card p-3 shrink-0">
           <AvatarFigure skin={equippedSkin} size={230} />
         </div>
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold uppercase tracking-wider text-amber">Good morning</p>
+          <p className="text-sm font-semibold text-navy-foreground/85">Good morning</p>
           <h1 className="mt-1 text-3xl sm:text-4xl font-bold">Welcome back to your plan</h1>
           <p className="mt-2 text-base sm:text-lg text-navy-foreground/85">
             Parker is right here with you. Let's take today gently — one step at a time.
@@ -77,7 +77,7 @@ function Dashboard() {
       </section>
 
       {/* Triage hub */}
-      <section className="mt-8 rounded-2xl bg-card border border-border p-6 shadow-sm">
+      <section className="mt-8 rounded-lg bg-card border border-border p-6">
         <h2 className="text-2xl font-bold text-navy">What hurts most today?</h2>
         <p className="mt-1 text-base text-muted-foreground">
           Tap to highlight the most helpful task in your plan.
@@ -92,7 +92,7 @@ function Dashboard() {
                 aria-pressed={active}
                 className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-base font-semibold border-2 transition ${
                   active
-                    ? "bg-navy text-navy-foreground border-navy shadow-md"
+                    ? "bg-navy text-navy-foreground border-navy "
                     : "bg-card text-navy border-border hover:border-navy"
                 }`}
               >
@@ -104,7 +104,7 @@ function Dashboard() {
       </section>
 
       {/* Today's Plan — checklist */}
-      <section className="mt-8 rounded-2xl bg-card border border-border shadow-sm">
+      <section className="mt-8 rounded-lg bg-card border border-border">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
           <h2 className="text-2xl font-bold text-navy">Today's Plan</h2>
           <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-navy" aria-live="polite">

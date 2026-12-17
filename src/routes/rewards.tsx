@@ -38,9 +38,9 @@ function Rewards() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
         {/* Avatar Preview Panel */}
-        <div className="rounded-3xl bg-gradient-to-br from-navy to-[oklch(0.32_0.1_260)] text-navy-foreground p-6 shadow-md flex flex-col items-center">
-          <div className="text-sm font-bold uppercase tracking-wider text-amber">Your Companion</div>
-          <div className="mt-4 rounded-2xl bg-card p-4">
+        <div className="rounded-xl bg-navy text-navy-foreground p-6 flex flex-col items-center">
+          <div className="text-sm font-bold text-navy-foreground/85">Your Companion</div>
+          <div className="mt-4 rounded-lg bg-card p-4">
             <AvatarFigure skin={equippedSkin} size={260} />
           </div>
           <div className="mt-5 flex max-w-full items-center gap-2 rounded-full bg-amber px-4 py-2">
@@ -70,7 +70,7 @@ function Rewards() {
               return (
                 <div
                   key={s.id}
-                  className={`relative rounded-2xl border-2 p-5 shadow-sm transition ${
+                  className={`relative rounded-lg border-2 p-5  transition ${
                     equipped ? "border-leaf bg-leaf/10" : unlocked ? "border-amber bg-amber/5" : "border-border bg-card"
                   }`}
                 >
@@ -89,7 +89,7 @@ function Rewards() {
                   </div>
                   <div className="mt-3 text-lg font-bold text-navy text-center">{s.label}</div>
                   <div className="mt-1 flex items-center justify-center gap-1 text-sm text-muted-foreground">
-                    <Star className="h-4 w-4 fill-amber text-amber" /> {s.cost === 0 ? "Free" : `${s.cost} stars`}
+                    <Star className="h-4 w-4 fill-star text-star" /> {s.cost === 0 ? "Free" : `${s.cost} stars`}
                   </div>
                   <div className="mt-4">
                     {equipped ? (

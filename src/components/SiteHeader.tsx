@@ -12,7 +12,7 @@ export function SiteHeader() {
         Disclaimer: VitaMove is a supportive wellness tool. It does not replace
         professional medical care.
       </div>
-      <div className="bg-card border-b border-border shadow-sm">
+      <div className="bg-card border-b border-border">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-6 py-3">
           <Link to="/" className="flex items-center gap-3 group" aria-label="VitaMove Parkinson's home">
             <img
@@ -72,7 +72,7 @@ export function SiteHeader() {
               activeOptions={{ exact: item.to === "/" }}
               className={
                 item.highlight
-                  ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold shadow-sm hover:bg-amber/90 transition"
+                  ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold  hover:bg-amber/90 transition"
                   : "px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
               }
               activeProps={{
@@ -89,7 +89,7 @@ export function SiteHeader() {
         <div className="md:hidden border-t border-border px-4 py-2">
           <Link
             to="/therapy"
-            className="block rounded-lg bg-amber text-amber-foreground text-center font-bold py-2.5 shadow-sm"
+            className="block rounded-lg bg-amber text-amber-foreground text-center font-bold py-2.5"
           >
             Movement Hub
           </Link>

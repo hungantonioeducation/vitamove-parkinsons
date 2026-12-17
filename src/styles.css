@@ -1,6 +1,10 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -35,41 +39,45 @@
   --color-leaf: var(--leaf);
   --color-flame: var(--flame);
   --color-star: var(--star);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-teal: var(--teal);
+  --font-sans: "Poppins", system-ui, sans-serif;
   --text-base: 1.125rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
 }
 
+/* Brand palette from the VitaMove style guide */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.005 240);
-  --foreground: oklch(0.18 0.05 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.05 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.05 255);
-  --primary: oklch(0.24 0.08 260);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.015 250);
-  --secondary-foreground: oklch(0.24 0.08 260);
-  --muted: oklch(0.95 0.015 250);
-  --muted-foreground: oklch(0.42 0.04 255);
-  --accent: oklch(0.85 0.17 88);
-  --accent-foreground: oklch(0.22 0.06 260);
-  --destructive: oklch(0.58 0.22 27);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.02 250);
-  --input: oklch(0.9 0.015 250);
-  --ring: oklch(0.24 0.08 260);
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #14213d;
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #004aad;
+  --primary-foreground: #ffffff;
+  --secondary: #eef4fa;
+  --secondary-foreground: #004aad;
+  --muted: #eef4fa;
+  --muted-foreground: #4b5a6e;
+  --accent: #0097b2;
+  --accent-foreground: #ffffff;
+  --destructive: #cd0100;
+  --destructive-foreground: #ffffff;
+  --border: #d5e0ec;
+  --input: #d5e0ec;
+  --ring: #004aad;
 
-  --navy: oklch(0.24 0.08 260);
-  --navy-foreground: oklch(0.99 0 0);
-  --amber: oklch(0.82 0.17 85);
-  --amber-foreground: oklch(0.2 0.06 260);
-  --leaf: oklch(0.62 0.16 145);
-  --flame: oklch(0.68 0.2 40);
-  --star: oklch(0.82 0.17 85);
+  --navy: #004aad;
+  --navy-foreground: #ffffff;
+  --amber: #0097b2;
+  --amber-foreground: #ffffff;
+  --leaf: #0097b2;
+  --flame: #cd0100;
+  --star: #f5b400;
+  --teal: #0097b2;
+  --logo-green: #8dc63f;
 }
 
 .dark {
@@ -101,7 +109,6 @@
     font-size: 1rem;
     line-height: 1.6;
   }
-  h1, h2, h3 { letter-spacing: -0.02em; }
   :focus-visible {
     outline: 3px solid var(--color-amber);
     outline-offset: 2px;

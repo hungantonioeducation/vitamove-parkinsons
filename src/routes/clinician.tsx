@@ -32,7 +32,7 @@ function CompletionChart() {
         const x0 = pad + i * slot + (slot - barW) / 2;
         return (
           <g key={i}>
-            <rect x={x0} y={y(pct)} width={barW} height={h - pad - y(pct)} rx="4" fill="#2563EB" opacity={i === 6 ? 1 : 0.75} />
+            <rect x={x0} y={y(pct)} width={barW} height={h - pad - y(pct)} rx="4" fill="#004AAD" opacity={i === 6 ? 1 : 0.75} />
             <text x={x0 + barW / 2} y={y(pct) - 6} fontSize="11" fill="#0f172a" textAnchor="middle">{n}/4</text>
             <text x={x0 + barW / 2} y={h - 10} fontSize="11" fill="#64748b" textAnchor="middle">
               {i === 6 ? "Today" : `Day ${i + 1}`}
@@ -119,10 +119,10 @@ function ClinicianPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
       {/* Patient summary */}
-      <section className="rounded-2xl border-2 border-navy bg-card p-6 shadow-sm">
+      <section className="rounded-lg border-2 border-navy bg-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs uppercase tracking-wider font-bold text-leaf">Clinician Portal · EMR</div>
+            <div className="text-xs font-bold text-leaf">Clinician Portal · EMR</div>
             <h1 className="text-2xl sm:text-3xl font-bold text-navy mt-1">
               Patient Reference Profile: ID #4402
             </h1>
@@ -138,7 +138,7 @@ function ClinicianPage() {
       </section>
 
       {/* Alert */}
-      <section className="rounded-2xl border-2 border-flame/60 bg-flame/10 p-5 flex gap-4">
+      <section className="rounded-lg border-2 border-flame/60 bg-flame/10 p-5 flex gap-4">
         <AlertTriangle className="h-8 w-8 text-flame shrink-0 mt-0.5" />
         <div>
           <div className="font-bold text-navy">Alert Triggered</div>
@@ -150,7 +150,7 @@ function ClinicianPage() {
 
       {/* Charts */}
       <section className="grid lg:grid-cols-2 gap-6">
-        <div className="lg:col-span-2 rounded-2xl border border-border bg-card p-6">
+        <div className="lg:col-span-2 rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <BarChart3 className="h-5 w-5 text-navy" />
             <h2 className="text-xl font-bold text-navy">Daily Plan Completion</h2>
@@ -162,7 +162,7 @@ function ClinicianPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <HeartPulse className="h-5 w-5 text-navy" />
             <h2 className="text-xl font-bold text-navy">What Hurts Most Today?</h2>
@@ -174,7 +174,7 @@ function ClinicianPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <Target className="h-5 w-5 text-navy" />
             <h2 className="text-xl font-bold text-navy">Movement Targets vs. Reached</h2>
@@ -186,7 +186,7 @@ function ClinicianPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-secondary/50 p-5 flex items-center gap-3 text-sm text-muted-foreground">
+      <section className="rounded-lg border border-border bg-secondary/50 p-5 flex items-center gap-3 text-sm text-muted-foreground">
         <FileText className="h-5 w-5" />
         Demo data only — the charts show sample values, not real patient records. No PHI is transmitted from this view.
       </section>

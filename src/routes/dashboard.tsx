@@ -63,7 +63,7 @@ function Dashboard() {
       {/* Avatar greeting */}
       <section className="rounded-3xl bg-gradient-to-br from-navy to-[oklch(0.32_0.1_260)] text-navy-foreground p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center gap-6">
         <div className="rounded-2xl bg-card p-3 shrink-0">
-          <AvatarFigure skin={equippedSkin} size={160} />
+          <AvatarFigure skin={equippedSkin} size={230} />
         </div>
         <div className="text-center sm:text-left">
           <p className="text-sm font-semibold uppercase tracking-wider text-amber">Good morning</p>

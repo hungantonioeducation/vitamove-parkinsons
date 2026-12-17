@@ -42,7 +42,7 @@ function Rewards() {
         <div className="rounded-3xl bg-gradient-to-br from-navy to-[oklch(0.32_0.1_260)] text-navy-foreground p-6 shadow-md flex flex-col items-center">
           <div className="text-sm font-bold uppercase tracking-wider text-amber">Your Companion</div>
           <div className="mt-4 rounded-2xl bg-card p-4">
-            <AvatarFigure skin={equippedSkin} size={220} />
+            <AvatarFigure skin={equippedSkin} size={320} />
           </div>
           <div className="mt-5 flex items-center gap-2 rounded-full bg-amber px-4 py-2">
             <Star className="h-5 w-5 fill-navy text-navy" />
@@ -85,7 +85,7 @@ function Rewards() {
                     </div>
                   )}
                   <div className="flex justify-center">
-                    <AvatarFigure skin={s.id} size={120} showHalo={false} />
+                    <AvatarFigure skin={s.id} size={170} showHalo={false} />
                   </div>
                   <div className="mt-3 text-lg font-bold text-navy text-center">{s.label}</div>
                   <div className="mt-1 flex items-center justify-center gap-1 text-sm text-muted-foreground">

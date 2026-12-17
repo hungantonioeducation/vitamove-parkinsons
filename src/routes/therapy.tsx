@@ -4,7 +4,8 @@ import { ArrowLeft, Camera, CameraOff, Hand, Move, Music, Sparkles } from "lucid
 import { Button } from "@/components/ui/button";
 import seatPunchesVideo from "@/assets/demo/seat-punches.mp4";
 import chestOpenerVideo from "@/assets/demo/chest-opener.mp4";
-import { emit, wellnessStore } from "@/lib/wellness-store";
+import { emit, useWellness, wellnessStore } from "@/lib/wellness-store";
+import { AvatarFigure } from "@/components/AvatarFigure";
 import {
   angleFromTriple,
   drawSkeleton,
@@ -103,6 +104,7 @@ type Reading = {
 };
 
 function TherapyHub() {
+  const { equippedSkin } = useWellness();
   const [selected, setSelected] = useState<ExId>("hand");
   const [camOn, setCamOn] = useState(false);
   const [camError, setCamError] = useState<string | null>(null);
@@ -380,17 +382,22 @@ function TherapyHub() {
                 <Sparkles className="h-5 w-5 text-amber" />
                 <h3 className="text-base font-bold uppercase tracking-wide">Live AI Form Analysis</h3>
               </div>
-              <div className="mt-4 flex-1 flex items-center">
-                {camOn && reading ? (
-                  <p className={`text-lg font-semibold leading-snug ${readingColor}`}>{reading.msg}</p>
-                ) : camOn ? (
-                  <p className="text-base text-navy-foreground/70">Reading your movement…</p>
-                ) : (
-                  <p className="text-base text-navy-foreground/70">
-                    Start the camera to receive real-time form coaching for{" "}
-                    <span className="font-bold">{exercise.title}</span>.
-                  </p>
-                )}
+              <div className="mt-4 flex-1 flex items-center gap-4">
+                <div className="shrink-0 rounded-2xl bg-card p-2">
+                  <AvatarFigure skin={equippedSkin} size={96} showHalo={false} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  {camOn && reading ? (
+                    <p className={`text-lg font-semibold leading-snug ${readingColor}`}>{reading.msg}</p>
+                  ) : camOn ? (
+                    <p className="text-base text-navy-foreground/70">Reading your movement…</p>
+                  ) : (
+                    <p className="text-base text-navy-foreground/70">
+                      Start the camera to receive real-time form coaching for{" "}
+                      <span className="font-bold">{exercise.title}</span>.
+                    </p>
+                  )}
+                </div>
               </div>
               <p className="mt-3 text-sm text-navy-foreground/70">{exercise.note}</p>
             </div>

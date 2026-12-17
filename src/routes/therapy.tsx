@@ -4,7 +4,7 @@ import { ArrowLeft, Camera, CameraOff, Hand, Move, Sparkles } from "lucide-react
 import { Button } from "@/components/ui/button";
 import seatPunchesVideo from "@/assets/demo/seat-punches.mp4";
 import chestOpenerVideo from "@/assets/demo/chest-opener.mp4";
-import { emit, useWellness, wellnessStore } from "@/lib/wellness-store";
+import { emit, todayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import {
   angleFromTriple,
@@ -182,7 +182,7 @@ function TherapyHub() {
           next = { angle: a, kind: "success", msg: ex.successMsg };
           if (now - lastRewardRef.current > 4000) {
             lastRewardRef.current = now;
-            wellnessStore.addStars(10);
+            wellnessStore.awardDaily("camera", 10, 30);
           }
         } else if (a < ex.alertBelow) {
           next = { angle: a, kind: "alert", msg: ex.alertMsg(a) };
@@ -207,7 +207,7 @@ function TherapyHub() {
   }, [camOn, selected]);
 
   const finishSession = () => {
-    wellnessStore.addStars(40);
+    if (wellnessStore.awardDaily("session", 40, 40) === 0) return;
     emit("celebrate", "🎉 Milestone Reached! +40 Stars Earned!");
     setTimeout(() => {
       emit(
@@ -216,6 +216,8 @@ function TherapyHub() {
       );
     }, 900);
   };
+
+  const claimedToday = useWellness().daily[`${todayKey()}|session`] >= 40;
 
   const readingColor =
     reading?.kind === "alert"
@@ -391,9 +393,10 @@ function TherapyHub() {
           <div className="pt-2">
             <Button
               onClick={finishSession}
+              disabled={claimedToday}
               className="w-full whitespace-normal text-center text-lg sm:text-xl font-bold py-7 rounded-lg bg-amber text-amber-foreground hover:bg-amber/90 border-2 border-amber"
             >
-              🌟 Finish Session & Claim Rewards
+              {claimedToday ? "✅ Session rewards claimed today" : "🌟 Finish Session & Claim Rewards"}
             </Button>
           </div>
         </section>

@@ -14,7 +14,15 @@ type State = {
   unlockedSkins: SkinId[];
   equippedSkin: SkinId;
   focus: string | null; // dashboard triage focus (not saved)
+  daily: Record<string, number>; // stars earned today per source, keyed "YYYY-MM-DD|source"
 };
+
+/** Local calendar date as YYYY-MM-DD. */
+export function todayKey(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 // Saved in this browser so stars and skins survive page reloads and new sessions.
 const STORAGE_KEY = "vitamove.wellness.v1";
@@ -24,6 +32,7 @@ const DEFAULT_STATE: State = {
   unlockedSkins: ["default"],
   equippedSkin: "default",
   focus: null,
+  daily: {},
 };
 
 function loadState(): State {
@@ -39,7 +48,13 @@ function loadState(): State {
     const unlocked = Array.from(new Set<SkinId>(["default", ...unlockedSkins]));
     const savedEquipped = normaliseSkin(saved.equippedSkin) as SkinId;
     const equipped = unlocked.includes(savedEquipped) ? savedEquipped : "default";
-    return { stars, unlockedSkins: unlocked, equippedSkin: equipped, focus: null };
+    const daily: Record<string, number> = {};
+    if (saved.daily && typeof saved.daily === "object") {
+      for (const [k, v] of Object.entries(saved.daily)) {
+        if (typeof v === "number" && Number.isFinite(v) && v >= 0) daily[k] = v;
+      }
+    }
+    return { stars, unlockedSkins: unlocked, equippedSkin: equipped, focus: null, daily };
   } catch {
     return DEFAULT_STATE;
   }
@@ -50,7 +65,7 @@ function saveState(s: State) {
   try {
     window.localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ stars: s.stars, unlockedSkins: s.unlockedSkins, equippedSkin: s.equippedSkin }),
+      JSON.stringify({ stars: s.stars, unlockedSkins: s.unlockedSkins, equippedSkin: s.equippedSkin, daily: s.daily }),
     );
   } catch {
     // Storage full or blocked (e.g. private mode): keep working in memory.
@@ -73,6 +88,28 @@ export const wellnessStore = {
     return () => listeners.delete(l);
   },
   addStars: (n: number) => set((s) => ({ ...s, stars: s.stars + n })),
+  /**
+   * Award stars for a source at most `cap` per calendar day in total.
+   * Returns the stars actually awarded (0 when the daily cap is already reached).
+   * Use this for anything that could be repeated: claims, camera rewards, encouragement.
+   */
+  awardDaily: (source: string, amount: number, cap: number): number => {
+    const today = todayKey();
+    const key = `${today}|${source}`;
+    const already = state.daily[key] ?? 0;
+    const award = Math.max(0, Math.min(amount, cap - already));
+    if (award === 0) return 0;
+    set((s) => {
+      // Drop entries from earlier days so storage doesn't grow forever.
+      const daily: Record<string, number> = {};
+      for (const [k, v] of Object.entries(s.daily)) if (k.startsWith(today + "|")) daily[k] = v;
+      daily[key] = already + award;
+      return { ...s, stars: s.stars + award, daily };
+    });
+    return award;
+  },
+  /** Stars already earned today from a source. */
+  earnedToday: (source: string): number => state.daily[`${todayKey()}|${source}`] ?? 0,
   /** Free unlock (used for milestones). */
   unlock: (skins: SkinId[]) =>
     set((s) => ({

@@ -133,7 +133,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
               <div className="flex items-center justify-between mb-3">
                 <p className="text-base font-bold text-navy">Premium Skins</p>
                 <div className="flex items-center gap-1 text-sm font-semibold text-navy">
-                  <Star className="h-4 w-4 fill-amber text-amber" />
+                  <Star className="h-4 w-4 fill-star text-star" />
                   {stars}
                 </div>
               </div>

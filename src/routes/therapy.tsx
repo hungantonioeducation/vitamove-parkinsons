@@ -253,9 +253,9 @@ function TherapyHub() {
                   setReading(null);
                 }}
                 aria-pressed={active}
-                className={`w-full text-left rounded-2xl border-2 p-4 transition shadow-sm ${
+                className={`w-full text-left rounded-lg border-2 p-4 transition  ${
                   active
-                    ? "bg-navy text-navy-foreground border-navy shadow-md scale-[1.01]"
+                    ? "bg-navy text-navy-foreground border-navy  scale-[1.01]"
                     : "bg-card text-navy border-border hover:border-navy"
                 }`}
               >
@@ -286,7 +286,7 @@ function TherapyHub() {
             <h2 className="text-lg sm:text-xl font-bold text-navy">
               Guided Demo Video: {exercise.title}
             </h2>
-            <div className="mt-2 rounded-2xl overflow-hidden border-2 border-border bg-black aspect-video">
+            <div className="mt-2 rounded-lg overflow-hidden border-2 border-border bg-black aspect-video">
               {exercise.video ? (
                 <video
                   key={exercise.id}
@@ -308,7 +308,7 @@ function TherapyHub() {
 
           <div className="grid md:grid-cols-[1fr_320px] gap-4">
             {/* Camera + live skeleton overlay */}
-            <div className="relative rounded-2xl overflow-hidden border-2 border-navy bg-black aspect-video">
+            <div className="relative rounded-lg overflow-hidden border-2 border-navy bg-black aspect-video">
               <video
                 ref={videoRef}
                 autoPlay
@@ -361,13 +361,13 @@ function TherapyHub() {
             </div>
 
             {/* Live AI Form Analysis */}
-            <div className="rounded-2xl border-2 border-navy bg-navy text-navy-foreground p-4 flex flex-col">
+            <div className="rounded-lg border-2 border-navy bg-navy text-navy-foreground p-4 flex flex-col">
               <div className="flex items-center gap-2 pb-3 border-b border-white/20">
                 <Sparkles className="h-5 w-5 text-amber" />
-                <h3 className="text-base font-bold uppercase tracking-wide">Live AI Form Analysis</h3>
+                <h3 className="text-base font-bold">Live AI Form Analysis</h3>
               </div>
               <div className="mt-4 flex-1 flex items-center gap-4">
-                <div className="shrink-0 rounded-2xl bg-card p-2">
+                <div className="shrink-0 rounded-lg bg-card p-2">
                   <AvatarFigure skin={equippedSkin} size={96} showHalo={false} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -391,7 +391,7 @@ function TherapyHub() {
           <div className="pt-2">
             <Button
               onClick={finishSession}
-              className="w-full whitespace-normal text-center text-lg sm:text-xl font-bold py-7 rounded-2xl bg-amber text-amber-foreground hover:bg-amber/90 shadow-lg border-2 border-amber"
+              className="w-full whitespace-normal text-center text-lg sm:text-xl font-bold py-7 rounded-lg bg-amber text-amber-foreground hover:bg-amber/90 border-2 border-amber"
             >
               🌟 Finish Session & Claim Rewards
             </Button>

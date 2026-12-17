@@ -54,7 +54,7 @@ export function ParkerChat() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close Parker chat" : "Open Parker chat"}
-        className="fixed bottom-5 right-5 z-[90] h-16 w-16 rounded-full bg-card border-2 border-navy shadow-xl flex items-center justify-center hover:scale-105 transition"
+        className="fixed bottom-5 right-5 z-[90] h-16 w-16 rounded-full bg-card border-2 border-navy flex items-center justify-center hover:scale-105 transition"
       >
         <AvatarFigure skin={equippedSkin} size={48} showHalo={false} />
         <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-leaf border-2 border-card" />
@@ -64,7 +64,7 @@ export function ParkerChat() {
         <div
           role="dialog"
           aria-label="Parker companion chat"
-          className="fixed bottom-24 right-5 z-[91] w-[min(380px,calc(100vw-2rem))] rounded-2xl bg-card border-2 border-navy shadow-2xl flex flex-col overflow-hidden animate-scale-in"
+          className="fixed bottom-24 right-5 z-[91] w-[min(380px,calc(100vw-2rem))] rounded-lg bg-card border-2 border-navy flex flex-col overflow-hidden animate-scale-in"
         >
           <div className="bg-navy text-navy-foreground px-4 py-3 flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-card flex items-center justify-center">
@@ -90,7 +90,7 @@ export function ParkerChat() {
                 className={`flex ${m.from === "parker" ? "justify-start" : "justify-end"}`}
               >
                 <div
-                  className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-snug ${
+                  className={`max-w-[85%] px-3 py-2 rounded-lg text-sm leading-snug ${
                     m.from === "parker"
                       ? "bg-card border border-border text-foreground rounded-bl-sm"
                       : "bg-navy text-navy-foreground rounded-br-sm"

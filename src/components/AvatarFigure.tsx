@@ -49,8 +49,8 @@ export function AvatarFigure({
     >
       <defs>
         <linearGradient id="bodyGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3FB28F" />
-          <stop offset="100%" stopColor="#2563EB" />
+          <stop offset="0%" stopColor="#0097B2" />
+          <stop offset="100%" stopColor="#004AAD" />
         </linearGradient>
         <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#7BCBA1" />
@@ -66,7 +66,7 @@ export function AvatarFigure({
       {/* Crescent spine support */}
       <path
         d="M40 110 A60 60 0 0 1 100 50"
-        stroke="#2563EB"
+        stroke="#004AAD"
         strokeWidth="10"
         fill="none"
         strokeLinecap="round"

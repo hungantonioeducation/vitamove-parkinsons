@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { OnboardingWizard } from "@/components/OnboardingWizard";
 import { Activity, ClipboardCheck, Trophy, ArrowRight } from "lucide-react";
+import heroLogo from "@/assets/vitamove-logo.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,69 +17,69 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/* ------------------------------------------------------------------
-   AI Navigation Assistant
-   Gives step-by-step navigation advice and one-tap shortcuts.
-   Rule-based and fully on-device: no API key or network call needed.
-   ------------------------------------------------------------------ */
-
 function Index() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-16">
-      <section className="text-center">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-navy leading-tight">
-          Personalized movement, daily support,
-          <br className="hidden sm:block" />
-          <span className="text-leaf"> and progress tracking</span> for life with Parkinson's.
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl text-muted-foreground">
-          Built with seniors in mind. Large text, calm pacing, and gentle daily routines
-          designed alongside movement specialists.
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Button
-            size="lg"
-            onClick={() => setOpen(true)}
-            className="bg-amber text-amber-foreground hover:bg-amber/90 text-xl font-bold px-8 py-7 rounded-xl shadow-lg"
-          >
-            Begin Onboarding
-            <ArrowRight className="ml-2 h-6 w-6" />
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="text-lg font-semibold px-8 py-7 rounded-xl border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
-          >
-            <Link to="/dashboard">Skip to Dashboard</Link>
-          </Button>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center py-12 sm:py-20 border-b border-border">
+        <div>
+          <h1 className="text-4xl sm:text-5xl font-bold text-navy leading-[1.15]">
+            Daily movement support for life with Parkinson's.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+            Guided exercises, a simple daily plan, and progress you can share with your
+            clinician. Designed with movement specialists and built with larger text and
+            slower pacing.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              onClick={() => setOpen(true)}
+              className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-md"
+            >
+              Start onboarding
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="text-lg font-semibold px-7 py-6 rounded-md border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
+            >
+              <Link to="/dashboard">Go to dashboard</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="flex justify-center md:justify-end">
+          <img
+            src={heroLogo}
+            alt="VitaMove Parkinson's"
+            className="w-full max-w-sm"
+          />
         </div>
       </section>
 
-      <section className="mt-20 grid gap-6 sm:grid-cols-3">
-        {[
-          { icon: Activity, to: "/dashboard", title: "Daily Dashboard", desc: "Your routine, streak, and gentle reminders in one place." },
-          { icon: ClipboardCheck, to: "/screening", title: "Movement Screening", desc: "Quick check-ins to keep your plan tuned to how you feel today." },
-          { icon: Trophy, to: "/rewards", title: "Wellness Rewards", desc: "Earn stars, unlock companion skins, and celebrate progress." },
-        ].map(({ icon: Icon, to, title, desc }) => (
-          <Link
-            key={to}
-            to={to}
-            className="group rounded-2xl bg-card border border-border p-6 shadow-sm hover:shadow-md hover:border-navy transition"
-          >
-            <div className="h-14 w-14 rounded-xl bg-navy flex items-center justify-center">
-              <Icon className="h-7 w-7 text-navy-foreground" />
-            </div>
-            <h2 className="mt-4 text-xl font-bold text-navy">{title}</h2>
-            <p className="mt-2 text-base text-muted-foreground">{desc}</p>
-            <div className="mt-4 inline-flex items-center text-base font-semibold text-navy group-hover:translate-x-1 transition-transform">
-              Open <ArrowRight className="ml-1 h-5 w-5" />
-            </div>
-          </Link>
-        ))}
+      <section className="py-12 sm:py-16">
+        <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+          {[
+            { icon: Activity, to: "/dashboard", title: "Daily dashboard", desc: "Today's exercises, your streak, and reminders in one place." },
+            { icon: ClipboardCheck, to: "/screening", title: "Screening", desc: "Short check-ins and a finger-tap test to track changes over time." },
+            { icon: Trophy, to: "/rewards", title: "Rewards", desc: "Earn stars for completed sessions and unlock companion skins." },
+          ].map(({ icon: Icon, to, title, desc }) => (
+            <li key={to} className="bg-card">
+              <Link to={to} className="group flex h-full flex-col p-6 hover:bg-secondary/60 transition-colors">
+                <Icon className="h-6 w-6 text-teal" />
+                <h2 className="mt-4 text-xl font-bold text-navy">{title}</h2>
+                <p className="mt-2 text-base text-muted-foreground">{desc}</p>
+                <span className="mt-auto pt-5 inline-flex items-center text-base font-semibold text-navy">
+                  Open
+                  <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <OnboardingWizard open={open} onOpenChange={setOpen} />

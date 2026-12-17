@@ -6,7 +6,7 @@ import swaggyImg from "@/assets/skins/swaggy-parker.png";
 
 // Artwork skins are shown as images instead of the built-in SVG figure.
 const IMAGE_SKINS: Partial<Record<SkinId, { src: string; label: string }>> = {
-  parker: { src: parkerImg, label: "Parker with cap" },
+  default: { src: parkerImg, label: "Parker Cap" },
   santa: { src: santaImg, label: "Santa Parker" },
   chinese: { src: chineseImg, label: "Chinese Parker" },
   swaggy: { src: swaggyImg, label: "Swaggy Parker" },

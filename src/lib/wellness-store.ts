@@ -1,8 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-export type SkinId = "default" | "parker" | "santa" | "chinese" | "swaggy";
+export type SkinId = "default" | "santa" | "chinese" | "swaggy";
 
-const ALL_SKINS: SkinId[] = ["default", "parker", "santa", "chinese", "swaggy"];
+const ALL_SKINS: SkinId[] = ["default", "santa", "chinese", "swaggy"];
+
+// The Parker cap is now the default companion. Older saves that used "parker" map to it.
+function normaliseSkin(id: unknown): unknown {
+  return id === "parker" ? "default" : id;
+}
 
 type State = {
   stars: number;
@@ -29,10 +34,11 @@ function loadState(): State {
     const saved = JSON.parse(raw) as Partial<State>;
     const stars = typeof saved.stars === "number" && Number.isFinite(saved.stars) ? Math.max(0, saved.stars) : DEFAULT_STATE.stars;
     const unlockedSkins = Array.isArray(saved.unlockedSkins)
-      ? (saved.unlockedSkins.filter((k) => ALL_SKINS.includes(k as SkinId)) as SkinId[])
+      ? (saved.unlockedSkins.map(normaliseSkin).filter((k) => ALL_SKINS.includes(k as SkinId)) as SkinId[])
       : [];
     const unlocked = Array.from(new Set<SkinId>(["default", ...unlockedSkins]));
-    const equipped = unlocked.includes(saved.equippedSkin as SkinId) ? (saved.equippedSkin as SkinId) : "default";
+    const savedEquipped = normaliseSkin(saved.equippedSkin) as SkinId;
+    const equipped = unlocked.includes(savedEquipped) ? savedEquipped : "default";
     return { stars, unlockedSkins: unlocked, equippedSkin: equipped, focus: null };
   } catch {
     return DEFAULT_STATE;

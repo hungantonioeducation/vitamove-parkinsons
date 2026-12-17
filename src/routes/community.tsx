@@ -27,7 +27,7 @@ const SEED_POSTS: Post[] = [
   { id: 1, author: "Elena_BIGMove", skin: "santa", text: "The LSVT BIG reaching exercise really helped open up my posture this morning!", time: "2h ago" },
   { id: 2, author: "Arthur_Stride7", skin: "swaggy", text: "Hit a 21-day streak today. Small steps, big smiles. Thank you all for the encouragement 🌟", time: "4h ago" },
   { id: 3, author: "Mateo_SteadyHand", skin: "default", text: "Finger-tapping variance dropped to 62ms this week. Progress feels real.", time: "Yesterday" },
-  { id: 4, author: "Priya_DanceDaily", skin: "chinese", text: "Fluid Rhythm Step + morning coffee = the best start. Who's dancing with me tomorrow?", time: "Yesterday" },
+  { id: 4, author: "Priya_DanceDaily", skin: "chinese", text: "Seated hand routine + morning coffee = the best start. Who's joining me tomorrow?", time: "Yesterday" },
 ];
 
 function CommunityPage() {

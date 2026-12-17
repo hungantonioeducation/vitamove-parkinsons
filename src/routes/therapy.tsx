@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Camera, CameraOff, Hand, Move, Sparkles } from "lucide-react";
+import { ArrowLeft, Camera, CameraOff, Hand, Move, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import seatPunchesVideo from "@/assets/demo/seat-punches.mp4";
 import chestOpenerVideo from "@/assets/demo/chest-opener.mp4";
 import { emit, todayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
+import { useSettings, settingsStore } from "@/lib/settings-store";
+import { speak, stopSpeaking } from "@/lib/voice";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import {
   angleFromTriple,
@@ -87,8 +89,43 @@ type Reading = {
   msg: string;
 };
 
+/* Chinese (Traditional, HK) text for the therapy hub, including the spoken feedback. */
+const ZH_EX: Record<ExId, { title: string; target: string; demoCaption: string; alertMsg: (a: number) => string; successMsg: string }> = {
+  hand: {
+    title: "坐姿手部活動",
+    target: "手部靈活度",
+    demoCaption: "手臂用力伸直，充分伸展手肘，每一下都要大幅度。",
+    alertMsg: (a) => `請完全伸直手臂，張開手掌。（目前：${a}°）`,
+    successMsg: "已達到動作幅度目標。（+10 星星）",
+  },
+  lsvt: {
+    title: "LSVT 大幅度伸展",
+    target: "改善肌肉僵硬",
+    demoCaption: "雙肘向後張開，對抗身體向前彎曲的姿勢。",
+    alertMsg: (a) => `請把雙臂再向上舉高，朝向天花板！（目前：${a}°）`,
+    successMsg: "已完成完整伸展！（+10 星星）",
+  },
+};
+
+const MSG = {
+  en: {
+    step: "Step back so your upper body is in view.",
+    joints: "Make sure the joints for this exercise are visible.",
+    mid: (target: number, a: number) => `Good! Push a little bigger toward ${target}°. (Current: ${a}°)`,
+  },
+  zh: {
+    step: "請後退一步，讓上半身入鏡。",
+    joints: "請確保此動作所需的關節清晰可見。",
+    mid: (target: number, a: number) => `做得好！再向 ${target}° 多推一點。（目前：${a}°）`,
+  },
+};
+
 function TherapyHub() {
   const { equippedSkin } = useWellness();
+  const settings = useSettings();
+  const zh = settings.lang === "zh";
+  const langRef = useRef(settings.lang);
+  langRef.current = settings.lang;
   const [selected, setSelected] = useState<ExId>("hand");
   const [camOn, setCamOn] = useState(false);
   const [camError, setCamError] = useState<string | null>(null);
@@ -173,24 +210,24 @@ function TherapyHub() {
 
       let next: Reading;
       if (!lm) {
-        next = { angle: null, kind: "info", msg: "Step back so your upper body is in view." };
+        next = { angle: null, kind: "info", msg: MSG[langRef.current].step };
       } else {
         const a = angleFromTriple(lm, ex.joints);
         if (a === null) {
-          next = { angle: null, kind: "info", msg: "Make sure the joints for this exercise are visible." };
+          next = { angle: null, kind: "info", msg: MSG[langRef.current].joints };
         } else if (a >= ex.targetAbove) {
-          next = { angle: a, kind: "success", msg: ex.successMsg };
+          next = { angle: a, kind: "success", msg: langRef.current === "zh" ? ZH_EX[ex.id].successMsg : ex.successMsg };
           if (now - lastRewardRef.current > 4000) {
             lastRewardRef.current = now;
             wellnessStore.awardDaily("camera", 10, 120);
           }
         } else if (a < ex.alertBelow) {
-          next = { angle: a, kind: "alert", msg: ex.alertMsg(a) };
+          next = { angle: a, kind: "alert", msg: langRef.current === "zh" ? ZH_EX[ex.id].alertMsg(a) : ex.alertMsg(a) };
         } else {
           next = {
             angle: a,
             kind: "mid",
-            msg: `Good! Push a little bigger toward ${ex.targetAbove}°. (Current: ${a}°)`,
+            msg: MSG[langRef.current].mid(ex.targetAbove, a),
           };
         }
       }
@@ -206,13 +243,35 @@ function TherapyHub() {
     return () => cancelAnimationFrame(raf);
   }, [camOn, selected]);
 
+  const prevKind = useRef<string | null>(null);
+  useEffect(() => {
+    if (!settings.voiceOn || !reading) return;
+    // Speak when the kind of feedback changes, plus every alert or success line; "mid" lines are too frequent to speak.
+    if (reading.kind !== prevKind.current || reading.kind === "alert" || reading.kind === "success") {
+      speak(reading.msg, settings.lang);
+    }
+    prevKind.current = reading.kind;
+  }, [reading, settings.voiceOn, settings.lang]);
+
+  useEffect(() => {
+    if (!settings.voiceOn) return;
+    const ex = EXERCISES.find((x) => x.id === selected);
+    if (!ex) return;
+    speak(settings.lang === "zh" ? ZH_EX[ex.id].demoCaption : ex.demoCaption, settings.lang, { force: true });
+  }, [selected, settings.voiceOn, settings.lang]);
+
+  useEffect(() => {
+    if (!settings.voiceOn) stopSpeaking();
+  }, [settings.voiceOn]);
+
   const finishSession = () => {
+    wellnessStore.setTaskDone(todayKey(), "movement", true);
     if (wellnessStore.awardDaily("session", 40, 40) === 0) return;
-    emit("celebrate", "🎉 Milestone Reached! +40 Stars Earned!");
+    emit("celebrate", zh ? "🎉 達成里程碑！獲得 +40 星星！" : "🎉 Milestone Reached! +40 Stars Earned!");
     setTimeout(() => {
       emit(
         "openParker",
-        "Sensational work on today's movement session! You just earned 40 stars. Spend them on new skins in the Wellness Store! 🌟"
+        zh ? "今天的活動訓練做得非常好！你剛剛獲得 40 顆星星。可以在健康獎勵商店花用，換取新造型！🌟" : "Sensational work on today's movement session! You just earned 40 stars. Spend them on new skins in the Wellness Store! 🌟"
       );
     }, 900);
   };
@@ -233,17 +292,17 @@ function TherapyHub() {
           to="/dashboard"
           className="inline-flex items-center gap-2 text-navy font-semibold hover:underline"
         >
-          <ArrowLeft className="h-5 w-5" /> Back to Dashboard
+          <ArrowLeft className="h-5 w-5" /> {zh ? "返回儀表板" : "Back to Dashboard"}
         </Link>
         <h1 className="text-2xl sm:text-3xl font-bold text-navy text-right">
-          AI Movement & Dance Therapy Hub
+          {zh ? "AI 活動及舞蹈治療中心" : "AI Movement & Dance Therapy Hub"}
         </h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,360px)_1fr] gap-6">
         {/* LEFT — Exercise selection */}
         <aside className="space-y-3">
-          <h2 className="text-lg font-bold text-navy">Choose your exercise</h2>
+          <h2 className="text-lg font-bold text-navy">{zh ? "選擇你的運動" : "Choose your exercise"}</h2>
           {EXERCISES.map((ex) => {
             const active = ex.id === selected;
             const Icon = ex.icon;
@@ -270,9 +329,9 @@ function TherapyHub() {
                     <Icon className="h-6 w-6" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-base font-bold">{ex.title}</h3>
+                    <h3 className="text-base font-bold">{zh ? ZH_EX[ex.id].title : ex.title}</h3>
                     <p className={`text-sm mt-0.5 ${active ? "text-navy-foreground/80" : "text-muted-foreground"}`}>
-                      Target: {ex.target}
+                      {zh ? "目標：" : "Target: "}{zh ? ZH_EX[ex.id].target : ex.target}
                     </p>
                   </div>
                 </div>
@@ -286,7 +345,7 @@ function TherapyHub() {
           {/* Guided demo video (above the live camera) */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-navy">
-              Guided Demo Video: {exercise.title}
+              {zh ? "引導示範影片：" : "Guided Demo Video: "}{zh ? ZH_EX[exercise.id].title : exercise.title}
             </h2>
             <div className="mt-2 rounded-lg overflow-hidden border-2 border-border bg-black aspect-video">
               {exercise.video ? (
@@ -305,7 +364,7 @@ function TherapyHub() {
                 </div>
               )}
             </div>
-            <p className="mt-2 text-base sm:text-lg text-navy font-medium">{exercise.demoCaption}</p>
+            <p className="mt-2 text-base sm:text-lg text-navy font-medium">{zh ? ZH_EX[exercise.id].demoCaption : exercise.demoCaption}</p>
           </div>
 
           <div className="grid md:grid-cols-[1fr_320px] gap-4">
@@ -366,7 +425,16 @@ function TherapyHub() {
             <div className="rounded-lg border-2 border-navy bg-navy text-navy-foreground p-4 flex flex-col">
               <div className="flex items-center gap-2 pb-3 border-b border-white/20">
                 <Sparkles className="h-5 w-5 text-amber" />
-                <h3 className="text-base font-bold">Live AI Form Analysis</h3>
+                <h3 className="text-base font-bold">{zh ? "即時 AI 動作分析" : "Live AI Form Analysis"}</h3>
+                <button
+                  type="button"
+                  onClick={() => settingsStore.set({ voiceOn: !settings.voiceOn })}
+                  aria-pressed={settings.voiceOn}
+                  className="ml-auto inline-flex items-center gap-2 rounded-full border-2 border-white/60 px-3 py-1.5 text-sm font-semibold text-navy-foreground hover:bg-white/10 transition"
+                >
+                  {settings.voiceOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+                  {settings.voiceOn ? (zh ? "語音開啟" : "Voice on") : (zh ? "語音關閉" : "Voice off")}
+                </button>
               </div>
               <div className="mt-4 flex-1 flex items-center gap-4">
                 <div className="shrink-0 rounded-lg bg-card p-2">
@@ -380,7 +448,7 @@ function TherapyHub() {
                   ) : (
                     <p className="text-base text-navy-foreground/70">
                       Start the camera to receive real-time form coaching for{" "}
-                      <span className="font-bold">{exercise.title}</span>.
+                      <span className="font-bold">{zh ? ZH_EX[exercise.id].title : exercise.title}</span>.
                     </p>
                   )}
                 </div>
@@ -396,7 +464,7 @@ function TherapyHub() {
               disabled={claimedToday}
               className="w-full whitespace-normal text-center text-lg sm:text-xl font-bold py-7 rounded-lg bg-amber text-amber-foreground hover:bg-amber/90 border-2 border-amber"
             >
-              {claimedToday ? "✅ Session rewards claimed today" : "🌟 Finish Session & Claim Rewards"}
+              {claimedToday ? (zh ? "✅ 今日已領取訓練獎勵" : "✅ Session rewards claimed today") : (zh ? "🌟 完成訓練並領取獎勵" : "🌟 Finish Session & Claim Rewards")}
             </Button>
           </div>
         </section>

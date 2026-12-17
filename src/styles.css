@@ -114,3 +114,16 @@
     outline-offset: 2px;
   }
 }
+
+/* High-contrast mode (Settings). Darker text, stronger borders, plain white surfaces. */
+.high-contrast {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --muted-foreground: #222222;
+  --secondary: #e4edf7;
+  --border: #4f5f75;
+  --input: #4f5f75;
+}
+.high-contrast body { font-weight: 500; }

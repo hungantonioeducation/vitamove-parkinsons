@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
 
 export type SkinId = "default" | "santa" | "chinese" | "swaggy";
+export type TaskId = "log" | "movement" | "meds" | "arcade";
 
 const ALL_SKINS: SkinId[] = ["default", "santa", "chinese", "swaggy"];
 
-// The Parker cap is now the default companion. Older saves that used "parker" map to it.
+// The Parker cap is the default companion. Older saves that used "parker" map to it.
 function normaliseSkin(id: unknown): unknown {
   return id === "parker" ? "default" : id;
 }
@@ -14,17 +15,33 @@ type State = {
   unlockedSkins: SkinId[];
   equippedSkin: SkinId;
   focus: string | null; // dashboard triage focus (not saved)
-  daily: Record<string, number>; // stars earned today per source, keyed "YYYY-MM-DD|source"
+  daily: Record<string, number>; // stars earned per source per day, keyed "YYYY-MM-DD|source"
+  tasksDone: Record<string, TaskId[]>; // day -> finished tasks
+  activeDays: string[]; // days with at least one finished task (counts toward the streak)
+  restDays: string[]; // days covered by a rest day (keeps the streak, does not count as activity)
+  restWeeks: string[]; // weeks in which the rest day has been used (one per week)
 };
 
-/** Local calendar date as YYYY-MM-DD. */
-export function todayKey(): string {
+/** Local calendar date as YYYY-MM-DD, offset by n days (negative = past). */
+export function dayKey(offset = 0): string {
   const d = new Date();
+  d.setDate(d.getDate() + offset);
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
+export const todayKey = () => dayKey(0);
 
-// Saved in this browser so stars and skins survive page reloads and new sessions.
+/** Monday of the week containing the given day, used to limit the rest day to one per week. */
+function weekKey(day: string): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  const diffToMonday = (date.getDay() + 6) % 7;
+  date.setDate(date.getDate() - diffToMonday);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// Saved in this browser so stars, skins and streaks survive page reloads and new sessions.
 const STORAGE_KEY = "vitamove.wellness.v1";
 
 const DEFAULT_STATE: State = {
@@ -33,7 +50,13 @@ const DEFAULT_STATE: State = {
   equippedSkin: "default",
   focus: null,
   daily: {},
+  tasksDone: {},
+  activeDays: [],
+  restDays: [],
+  restWeeks: [],
 };
+
+const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
 function loadState(): State {
   if (typeof window === "undefined") return DEFAULT_STATE;
@@ -48,13 +71,28 @@ function loadState(): State {
     const unlocked = Array.from(new Set<SkinId>(["default", ...unlockedSkins]));
     const savedEquipped = normaliseSkin(saved.equippedSkin) as SkinId;
     const equipped = unlocked.includes(savedEquipped) ? savedEquipped : "default";
+
     const daily: Record<string, number> = {};
     if (saved.daily && typeof saved.daily === "object") {
       for (const [k, v] of Object.entries(saved.daily)) {
         if (typeof v === "number" && Number.isFinite(v) && v >= 0) daily[k] = v;
       }
     }
-    return { stars, unlockedSkins: unlocked, equippedSkin: equipped, focus: null, daily };
+    const tasksDone: Record<string, TaskId[]> = {};
+    if (saved.tasksDone && typeof saved.tasksDone === "object") {
+      for (const [k, v] of Object.entries(saved.tasksDone)) tasksDone[k] = strArr(v) as TaskId[];
+    }
+    return {
+      stars,
+      unlockedSkins: unlocked,
+      equippedSkin: equipped,
+      focus: null,
+      daily,
+      tasksDone,
+      activeDays: strArr(saved.activeDays),
+      restDays: strArr(saved.restDays),
+      restWeeks: strArr(saved.restWeeks),
+    };
   } catch {
     return DEFAULT_STATE;
   }
@@ -65,7 +103,16 @@ function saveState(s: State) {
   try {
     window.localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ stars: s.stars, unlockedSkins: s.unlockedSkins, equippedSkin: s.equippedSkin, daily: s.daily }),
+      JSON.stringify({
+        stars: s.stars,
+        unlockedSkins: s.unlockedSkins,
+        equippedSkin: s.equippedSkin,
+        daily: s.daily,
+        tasksDone: s.tasksDone,
+        activeDays: s.activeDays,
+        restDays: s.restDays,
+        restWeeks: s.restWeeks,
+      }),
     );
   } catch {
     // Storage full or blocked (e.g. private mode): keep working in memory.
@@ -81,6 +128,18 @@ function set(updater: (s: State) => State) {
   listeners.forEach((l) => l());
 }
 
+/** Streak: consecutive days, ending today (or yesterday, while today is still open), that are active or covered by a rest day. */
+function computeStreak(s: State): number {
+  const covered = (day: string) => s.activeDays.includes(day) || s.restDays.includes(day);
+  let offset = covered(dayKey(0)) ? 0 : -1;
+  let count = 0;
+  while (covered(dayKey(offset))) {
+    count++;
+    offset--;
+  }
+  return count;
+}
+
 export const wellnessStore = {
   get: () => state,
   subscribe: (l: () => void) => {
@@ -91,7 +150,6 @@ export const wellnessStore = {
   /**
    * Award stars for a source at most `cap` per calendar day in total.
    * Returns the stars actually awarded (0 when the daily cap is already reached).
-   * Use this for anything that could be repeated: claims, camera rewards, encouragement.
    */
   awardDaily: (source: string, amount: number, cap: number): number => {
     const today = todayKey();
@@ -110,13 +168,29 @@ export const wellnessStore = {
   },
   /** Stars already earned today from a source. */
   earnedToday: (source: string): number => state.daily[`${todayKey()}|${source}`] ?? 0,
-  /** Free unlock (used for milestones). */
-  unlock: (skins: SkinId[]) =>
-    set((s) => ({
-      ...s,
-      unlockedSkins: Array.from(new Set([...s.unlockedSkins, ...skins])),
-    })),
-  /** Spend stars to unlock a skin. Returns false if it is already owned or too expensive. */
+  /** Mark a dashboard task done or undone for a day. Any finished task makes the day active. */
+  setTaskDone: (day: string, id: TaskId, done: boolean) =>
+    set((s) => {
+      const current = s.tasksDone[day] ?? [];
+      const next = done ? Array.from(new Set([...current, id])) : current.filter((t) => t !== id);
+      const isActive = next.length > 0;
+      const activeDays = isActive
+        ? Array.from(new Set([...s.activeDays, day]))
+        : s.activeDays.filter((d) => d !== day);
+      return { ...s, tasksDone: { ...s.tasksDone, [day]: next }, activeDays };
+    }),
+  /** Use the week's rest day for today or yesterday. Returns false if it's already used this week or the day is already covered. */
+  useRestDay: (day: string): boolean => {
+    const s = state;
+    const week = weekKey(day);
+    if (day !== todayKey() && day !== dayKey(-1)) return false; // only today or yesterday
+    if (s.restWeeks.includes(week) || s.activeDays.includes(day) || s.restDays.includes(day)) return false;
+    set((cur) => ({ ...cur, restDays: [...cur.restDays, day], restWeeks: [...cur.restWeeks, week] }));
+    return true;
+  },
+  streak: (): number => computeStreak(state),
+  restAvailable: (): boolean => !state.restWeeks.includes(weekKey(todayKey())),
+  /** Unlock a skin with stars. Returns false if it's already owned or too expensive. */
   buy: (skin: SkinId, cost: number): boolean => {
     const s = state;
     if (s.unlockedSkins.includes(skin) || s.stars < cost) return false;
@@ -127,6 +201,11 @@ export const wellnessStore = {
     }));
     return true;
   },
+  unlock: (skins: SkinId[]) =>
+    set((s) => ({
+      ...s,
+      unlockedSkins: Array.from(new Set([...s.unlockedSkins, ...skins])),
+    })),
   equip: (skin: SkinId) => set((s) => ({ ...s, equippedSkin: skin })),
   setFocus: (focus: string | null) => set((s) => ({ ...s, focus })),
 };

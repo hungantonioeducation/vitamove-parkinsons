@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { OnboardingWizard } from "@/components/OnboardingWizard";
+import { ONBOARD_FLAG } from "@/components/ParkerChat";
 import { Activity, ClipboardCheck, Trophy, ArrowRight } from "lucide-react";
 import heroLogo from "@/assets/vitamove-logo.png";
 
@@ -19,6 +20,19 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [open, setOpen] = useState(false);
+
+  // Parker's "Begin Onboarding" shortcut sets a flag and navigates here.
+  useEffect(() => {
+    const start = () => {
+      if (sessionStorage.getItem(ONBOARD_FLAG)) {
+        sessionStorage.removeItem(ONBOARD_FLAG);
+        setOpen(true);
+      }
+    };
+    start();
+    window.addEventListener("vitamove:onboard", start);
+    return () => window.removeEventListener("vitamove:onboard", start);
+  }, []);
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">

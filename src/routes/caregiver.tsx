@@ -14,10 +14,10 @@ export const Route = createFileRoute("/caregiver")({
 });
 
 const TASK_NAMES: Record<TaskId, { en: string; zh: string }> = {
-  log: { en: "Daily Symptom Log", zh: "每日症狀記錄" },
-  movement: { en: "Targeted Movement Therapy", zh: "針對性活動治療" },
-  meds: { en: "Medication Checklist", zh: "藥物核對" },
-  arcade: { en: "Cognitive Arcade Game", zh: "認知遊戲" },
+  log: { en: "Daily symptom log", zh: "每日症狀記錄" },
+  movement: { en: "Targeted movement therapy", zh: "針對性活動治療" },
+  meds: { en: "Medication checklist", zh: "藥物核對" },
+  arcade: { en: "Cognitive arcade game", zh: "認知遊戲" },
 };
 
 function Caregiver() {

@@ -13,6 +13,7 @@ import { useTr } from "@/lib/i18n";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ParkerChat } from "@/components/ParkerChat";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 
@@ -128,6 +129,7 @@ function RootComponent() {
         <main className="flex-1">
           <Outlet />
         </main>
+        <SiteFooter />
         <ParkerChat />
         <CelebrationOverlay />
       </div>

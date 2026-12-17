@@ -32,7 +32,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
   const toggle = (c: string) =>
     setChallenges((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
 
-  const steps = ["Motor Challenges", "Exercise Style", "Avatar"];
+  const steps = ["Motor challenges", "Exercise style", "Avatar"];
   const canNext = step === 0 ? challenges.length > 0 : step === 1 ? !!pref : true;
 
   const reset = () => { setStep(0); setChallenges([]); setPref(null); setAvatar("sky"); };
@@ -133,7 +133,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
 
             <div className="rounded-xl bg-secondary p-4 border border-border">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-base font-bold text-navy">{tr("Premium Skins")}</p>
+                <p className="text-base font-bold text-navy">{tr("Premium skins")}</p>
                 <div className="flex items-center gap-1 text-sm font-semibold text-navy">
                   <Star className="h-4 w-4 fill-star text-star" />
                   {stars}

@@ -33,16 +33,16 @@ type Task = {
 };
 
 const TASKS: Task[] = [
-  { id: "log", title: "dash.log", desc: "dash.logDesc", icon: ClipboardList, tag: "Low Energy" },
-  { id: "movement", title: "dash.movement", desc: "dash.movementDesc", icon: Activity, tag: "Stiff Joints" },
+  { id: "log", title: "dash.log", desc: "dash.logDesc", icon: ClipboardList, tag: "Low energy" },
+  { id: "movement", title: "dash.movement", desc: "dash.movementDesc", icon: Activity, tag: "Stiff joints" },
   { id: "meds", title: "dash.meds", desc: "dash.medsDesc", icon: Pill, tag: "Tremors" },
-  { id: "arcade", title: "dash.arcade", desc: "dash.arcadeDesc", icon: Brain, tag: "Low Energy" },
+  { id: "arcade", title: "dash.arcade", desc: "dash.arcadeDesc", icon: Brain, tag: "Low energy" },
 ];
 
 const TRIAGE: { id: string; label: Key; icon: typeof HeartPulse; recommends: TaskId }[] = [
-  { id: "Stiff Joints", label: "dash.stiff", icon: HeartPulse, recommends: "movement" },
+  { id: "Stiff joints", label: "dash.stiff", icon: HeartPulse, recommends: "movement" },
   { id: "Tremors", label: "dash.tremors", icon: Sparkles, recommends: "meds" },
-  { id: "Low Energy", label: "dash.lowEnergy", icon: Zap, recommends: "log" },
+  { id: "Low energy", label: "dash.lowEnergy", icon: Zap, recommends: "log" },
 ];
 
 function Dashboard() {
@@ -73,7 +73,7 @@ function Dashboard() {
           <AvatarFigure skin={equippedSkin} size={230} />
         </div>
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold text-teal">{t("dash.morning")}</p>
+          <p className="text-sm font-semibold text-navy/60">{t("dash.morning")}</p>
           <h1 className="mt-1 text-3xl sm:text-4xl font-bold">{t("dash.welcome")}</h1>
           <p className="mt-2 text-base sm:text-lg text-muted-foreground">{t("dash.welcomeBody")}</p>
         </div>
@@ -123,7 +123,7 @@ function Dashboard() {
         </div>
       </section>
 
-      {/* Today's Plan — checklist */}
+      {/* Today's plan — checklist */}
       <section className="mt-8 rounded-lg bg-card border border-border">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
           <h2 className="text-2xl font-bold text-navy">{t("dash.plan")}</h2>
@@ -161,7 +161,7 @@ function Dashboard() {
                     </span>
                   )}
                   {isMovement && (
-                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">{tr("Live AI Hub →")}</span>
+                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">{tr("Live AI hub →")}</span>
                   )}
                 </span>
                 <span className="mt-0.5 block text-base text-muted-foreground">{t(task.desc as Key)}</span>

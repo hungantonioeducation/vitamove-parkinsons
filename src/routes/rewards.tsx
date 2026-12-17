@@ -16,10 +16,10 @@ export const Route = createFileRoute("/rewards")({
 
 const SKINS: { id: SkinId; label: string; cost: number; preview: string }[] = [
   { id: "default", label: "Parker Cap", cost: 0, preview: "🧢" },
-  // Placeholder costs, rising with each tier: adjust when final prices are decided.
-  { id: "santa", label: "Santa Parker", cost: 200, preview: "🎅" },
-  { id: "chinese", label: "Chinese Parker", cost: 300, preview: "🧧" },
-  { id: "swaggy", label: "Swaggy Parker", cost: 400, preview: "😎" },
+  // Star prices, rising with each tier.
+  { id: "santa", label: "Santa Parker", cost: 100, preview: "🎅" },
+  { id: "chinese", label: "Chinese Parker", cost: 200, preview: "🧧" },
+  { id: "swaggy", label: "Swaggy Parker", cost: 300, preview: "😎" },
 ];
 
 function Rewards() {

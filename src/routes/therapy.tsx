@@ -7,6 +7,7 @@ import chestOpenerVideo from "@/assets/demo/chest-opener.mp4";
 import { emit, todayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
 import { useSettings, settingsStore } from "@/lib/settings-store";
 import { speak, stopSpeaking } from "@/lib/voice";
+import { useTr } from "@/lib/i18n";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import {
   angleFromTriple,
@@ -121,6 +122,7 @@ const MSG = {
 };
 
 function TherapyHub() {
+  const tr = useTr();
   const { equippedSkin } = useWellness();
   const settings = useSettings();
   const zh = settings.lang === "zh";
@@ -171,7 +173,7 @@ function TherapyHub() {
       }
       setCamOn(true);
     } catch {
-      setCamError("Camera unavailable. Please grant access or use a supported device.");
+      setCamError(tr("Camera unavailable. Please grant access or use a supported device."));
     }
   };
 
@@ -360,7 +362,7 @@ function TherapyHub() {
                 />
               ) : (
                 <div className="h-full w-full flex items-center justify-center text-white text-base font-semibold p-4 text-center">
-                  Demo video coming soon
+                  {tr("Demo video coming soon")}
                 </div>
               )}
             </div>
@@ -383,7 +385,7 @@ function TherapyHub() {
               />
               {camOn && reading?.angle != null && (
                 <span className="absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 text-white px-4 py-1.5 text-lg font-bold">
-                  {exercise.angleLabel}: {reading.angle}°
+                  {tr(exercise.angleLabel)}: {reading.angle}°
                 </span>
               )}
               {!camOn && (
@@ -392,17 +394,17 @@ function TherapyHub() {
                   <p className="text-base font-semibold">
                     {camError ??
                       (modelState === "loading"
-                        ? "Loading the AI pose model…"
+                        ? tr("Loading the AI pose model…")
                         : modelState === "error"
-                          ? "The AI model could not load. Check your internet connection and reload."
-                          : "Activate the live AI mirror to begin tracking")}
+                          ? tr("The AI model could not load. Check your internet connection and reload.")
+                          : tr("Activate the live AI mirror to begin tracking"))}
                   </p>
                   <Button
                     onClick={startCam}
                     disabled={modelState !== "ready"}
                     className="bg-leaf text-white hover:bg-leaf/90"
                   >
-                    Start Camera
+                    {tr("Start Camera")}
                   </Button>
                 </div>
               )}
@@ -411,12 +413,12 @@ function TherapyHub() {
                   onClick={stopCam}
                   className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 text-white px-3 py-1.5 text-xs font-semibold"
                 >
-                  <CameraOff className="h-4 w-4" /> Stop
+                  <CameraOff className="h-4 w-4" /> {tr("Stop")}
                 </button>
               )}
               {camOn && (
                 <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-leaf text-white px-3 py-1 text-xs font-bold">
-                  <span className="h-2 w-2 rounded-full bg-white animate-pulse" /> LIVE TRACKING
+                  <span className="h-2 w-2 rounded-full bg-white animate-pulse" /> {tr("LIVE TRACKING")}
                 </span>
               )}
             </div>
@@ -444,16 +446,16 @@ function TherapyHub() {
                   {camOn && reading ? (
                     <p className={`text-lg font-semibold leading-snug ${readingColor}`}>{reading.msg}</p>
                   ) : camOn ? (
-                    <p className="text-base text-navy-foreground/70">Reading your movement…</p>
+                    <p className="text-base text-navy-foreground/70">{tr("Reading your movement…")}</p>
                   ) : (
                     <p className="text-base text-navy-foreground/70">
-                      Start the camera to receive real-time form coaching for{" "}
+                      {tr("Start the camera to receive real-time form coaching for")}{" "}
                       <span className="font-bold">{zh ? ZH_EX[exercise.id].title : exercise.title}</span>.
                     </p>
                   )}
                 </div>
               </div>
-              <p className="mt-3 text-sm text-navy-foreground/70">{exercise.note}</p>
+              <p className="mt-3 text-sm text-navy-foreground/70">{tr(exercise.note)}</p>
             </div>
           </div>
 

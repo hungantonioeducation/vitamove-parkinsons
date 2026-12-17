@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useTr } from "@/lib/i18n";
 import {
   AlertTriangle,
   Activity,
@@ -46,6 +47,7 @@ const QUESTIONS: Question[] = [
 ];
 
 function RiskScreener() {
+  const tr = useTr();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, "yes" | "no">>({});
   const [submitted, setSubmitted] = useState(false);
@@ -80,10 +82,10 @@ function RiskScreener() {
       <div className="rounded-lg bg-card border border-border p-8">
         <div className="flex items-center gap-3">
           <Heart className="h-7 w-7 text-leaf" />
-          <h3 className="text-2xl font-bold text-navy">Screening Complete</h3>
+          <h3 className="text-2xl font-bold text-navy">{tr("Screening Complete")}</h3>
         </div>
         <p className="mt-3 text-lg text-muted-foreground">
-          You flagged <span className="font-bold text-navy">{score} of {total}</span> prodromal markers.
+          {tr("You flagged {s} of {t} prodromal markers.", { s: score, t: total })}
         </p>
         <div className="mt-5">
           <div
@@ -94,12 +96,11 @@ function RiskScreener() {
             }`}
           >
             {highRisk ? <AlertTriangle className="h-5 w-5" /> : <Check className="h-5 w-5" />}
-            {highRisk ? "Elevated risk pattern" : "Low to moderate pattern"}
+            {highRisk ? tr("Elevated risk pattern") : tr("Low to moderate pattern")}
           </div>
         </div>
         <p className="mt-5 text-base text-muted-foreground">
-          This screener is informational and does not provide a diagnosis. Share results with
-          a clinician who knows you.
+          {tr("This screener is informational and does not provide a diagnosis. Share results with a clinician who knows you.")}
         </p>
         <Button
           variant="outline"
@@ -107,7 +108,7 @@ function RiskScreener() {
           onClick={restart}
           className="mt-6 text-base border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
         >
-          Retake screener
+          {tr("Retake screener")}
         </Button>
 
         {highRisk && <NextStepsCard />}
@@ -119,16 +120,16 @@ function RiskScreener() {
     <div className="rounded-lg bg-card border border-border p-6 sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <div className="text-base font-semibold text-muted-foreground">
-          Question {step + 1} of {total}
+          {tr("Question {n} of {t}", { n: step + 1, t: total })}
         </div>
         <div className="text-base font-bold text-navy">
-          {Math.round(((step) / total) * 100)}% complete
+          {tr("{p}% complete", { p: Math.round((step / total) * 100) })}
         </div>
       </div>
       <Progress value={(step / total) * 100} className="mt-3 h-3" />
 
       <h3 className="mt-8 text-2xl sm:text-3xl font-bold text-navy leading-snug min-h-[5rem]">
-        {current.text}
+        {tr(current.text)}
       </h3>
 
       <div className="mt-8 grid sm:grid-cols-2 gap-4">
@@ -146,7 +147,7 @@ function RiskScreener() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-2xl font-bold capitalize">{val}</span>
+                <span className="text-2xl font-bold capitalize">{tr(val)}</span>
                 {val === "yes" ? <Check className="h-7 w-7" /> : <X className="h-7 w-7" />}
               </div>
               <p
@@ -154,7 +155,7 @@ function RiskScreener() {
                   active ? "text-navy-foreground/85" : "text-muted-foreground"
                 }`}
               >
-                {val === "yes" ? "I have noticed this." : "This does not apply to me."}
+                {val === "yes" ? tr("I have noticed this.") : tr("This does not apply to me.")}
               </p>
             </button>
           );
@@ -169,7 +170,7 @@ function RiskScreener() {
           disabled={step === 0}
           className="text-base"
         >
-          Back
+          {tr("Back")}
         </Button>
         <Button
           size="lg"
@@ -177,7 +178,7 @@ function RiskScreener() {
           disabled={!answer}
           className="bg-amber text-amber-foreground hover:bg-amber/90 text-base font-bold px-8"
         >
-          {step === total - 1 ? "Submit screener" : "Next question"}
+          {step === total - 1 ? tr("Submit screener") : tr("Next question")}
         </Button>
       </div>
     </div>
@@ -185,23 +186,23 @@ function RiskScreener() {
 }
 
 function NextStepsCard() {
+  const tr = useTr();
   return (
     <div className="mt-6 rounded-xl border-2 border-navy/20 bg-secondary/40 p-5 sm:p-6">
       <div className="flex items-center gap-2 text-navy">
         <Stethoscope className="h-6 w-6" />
-        <h4 className="text-xl font-bold">Suggested next step</h4>
+        <h4 className="text-xl font-bold">{tr("Suggested next step")}</h4>
       </div>
       <p className="mt-3 text-base text-navy/85">
-        Your answers show a pattern that is worth discussing with a doctor. Consider:
+        {tr("Your answers show a pattern that is worth discussing with a doctor. Consider:")}
       </p>
       <ul className="mt-3 list-disc pl-6 space-y-2 text-base text-navy/85">
-        <li>Booking a visit with your family doctor and sharing these answers.</li>
-        <li>Asking for a referral to a neurologist, ideally one who sees movement disorders.</li>
-        <li>Bringing your VitaMove dashboard and exercise results to the appointment.</li>
+        <li>{tr("Booking a visit with your family doctor and sharing these answers.")}</li>
+        <li>{tr("Asking for a referral to a neurologist, ideally one who sees movement disorders.")}</li>
+        <li>{tr("Bringing your VitaMove dashboard and exercise results to the appointment.")}</li>
       </ul>
       <p className="mt-4 text-sm text-muted-foreground">
-        VitaMove does not provide medical diagnosis. This screener is informational and meant to
-        support your conversation with a qualified clinician.
+        {tr("VitaMove does not provide medical diagnosis. This screener is informational and meant to support your conversation with a qualified clinician.")}
       </p>
     </div>
   );
@@ -210,6 +211,7 @@ function NextStepsCard() {
 /* ------------------------------ Tap Game --------------------------------- */
 
 function FingerTapGame() {
+  const tr = useTr();
   const DURATION = 10;
   const [running, setRunning] = useState(false);
   const [remaining, setRemaining] = useState(DURATION);
@@ -272,11 +274,11 @@ function FingerTapGame() {
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h3 className="text-2xl font-bold text-navy">
-            10-Second Alternating Finger-Tap
+            {tr("10-Second Alternating Finger-Tap")}
           </h3>
           <p className="mt-1 text-base text-muted-foreground">
-            Alternate Left and Right as quickly and evenly as you can.
-            Next expected tap: <span className="font-bold text-navy">{expected.current === "L" ? "Left" : "Right"}</span>
+            {tr("Alternate Left and Right as quickly and evenly as you can.")}
+            {" "}{tr("Next expected tap:")} <span className="font-bold text-navy">{expected.current === "L" ? tr("Left") : tr("Right")}</span>
           </p>
         </div>
         <div className="text-3xl font-bold text-navy tabular-nums" aria-live="polite">
@@ -288,10 +290,10 @@ function FingerTapGame() {
         <button
           onClick={() => tap("L")}
           disabled={!running}
-          aria-label="Left tap"
+          aria-label={tr("Left tap")}
           className="aspect-[3/2] rounded-lg bg-navy text-navy-foreground text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition"
         >
-          LEFT
+          {tr("LEFT")}
           <div className="mt-2 text-2xl font-bold text-amber tabular-nums">
             {leftCount}
           </div>
@@ -299,10 +301,10 @@ function FingerTapGame() {
         <button
           onClick={() => tap("R")}
           disabled={!running}
-          aria-label="Right tap"
+          aria-label={tr("Right tap")}
           className="aspect-[3/2] rounded-lg bg-leaf text-white text-5xl sm:text-6xl font-black active:scale-[0.98] disabled:opacity-60 transition"
         >
-          RIGHT
+          {tr("RIGHT")}
           <div className="mt-2 text-2xl font-bold text-amber tabular-nums">
             {rightCount}
           </div>
@@ -311,17 +313,17 @@ function FingerTapGame() {
 
       <div className="mt-5 grid sm:grid-cols-3 gap-4">
         <div className="rounded-xl bg-secondary p-4">
-          <div className="text-sm font-semibold text-muted-foreground">Total taps</div>
+          <div className="text-sm font-semibold text-muted-foreground">{tr("Total taps")}</div>
           <div className="text-2xl font-bold text-navy tabular-nums">{taps.length}</div>
         </div>
         <div className="rounded-xl bg-secondary p-4">
-          <div className="text-sm font-semibold text-muted-foreground">Cadence variance (σ)</div>
+          <div className="text-sm font-semibold text-muted-foreground">{tr("Cadence variance (σ)")}</div>
           <div className="text-2xl font-bold text-navy tabular-nums">
             {intervals.length > 1 ? `${stdev.toFixed(0)} ms` : "—"}
           </div>
         </div>
         <div className="rounded-xl bg-navy text-navy-foreground p-4">
-          <div className="text-sm font-semibold text-navy-foreground/80">Manual Dexterity Score</div>
+          <div className="text-sm font-semibold text-navy-foreground/80">{tr("Manual Dexterity Score")}</div>
           <div className="text-3xl font-black text-amber tabular-nums">{dexterity}</div>
         </div>
       </div>
@@ -333,7 +335,7 @@ function FingerTapGame() {
           disabled={running}
           className="bg-amber text-amber-foreground hover:bg-amber/90 text-base font-bold px-7"
         >
-          {running ? "Tap now…" : done ? "Try again" : "Start 10-Second Test"}
+          {running ? tr("Tap now…") : done ? tr("Try again") : tr("Start 10-Second Test")}
         </Button>
       </div>
     </div>
@@ -343,19 +345,19 @@ function FingerTapGame() {
 /* ------------------------------- Page ------------------------------------ */
 
 function ScreeningHub() {
+  const tr = useTr();
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-12">
       <header>
         <div className="inline-flex items-center gap-2 rounded-full bg-leaf/15 text-leaf px-3 py-1 text-sm font-bold">
           <Heart className="h-4 w-4" />
-          Gentle Check-In
+          {tr("Gentle Check-In")}
         </div>
         <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-navy">
-          Clinical Assessment &amp; Screener Hub
+          {tr("Clinical Assessment & Screener Hub")}
         </h1>
         <p className="mt-3 text-lg text-muted-foreground max-w-2xl">
-          A calm space to check in on early prodromal signs and measure motor
-          steadiness. Take your time — there are no wrong answers.
+          {tr("A calm space to check in on early prodromal signs and measure motor steadiness. Take your time — there are no wrong answers.")}
         </p>
       </header>
 
@@ -363,12 +365,11 @@ function ScreeningHub() {
         <div className="flex items-center gap-3">
           <ClipboardCheck className="h-7 w-7 text-navy" />
           <h2 id="screener-heading" className="text-2xl font-bold text-navy">
-            Early Risk Screener · 10 questions
+            {tr("Early Risk Screener · 10 questions")}
           </h2>
         </div>
         <p className="mt-2 text-base text-muted-foreground">
-          Based on documented prodromal markers including hyposmia, REM sleep
-          behavior disorder, micrographia, and resting tremor.
+          {tr("Based on documented prodromal markers including hyposmia, REM sleep behavior disorder, micrographia, and resting tremor.")}
         </p>
         <div className="mt-5">
           <RiskScreener />
@@ -379,11 +380,11 @@ function ScreeningHub() {
         <div className="flex items-center gap-3">
           <Activity className="h-7 w-7 text-navy" />
           <h2 id="kinetic-heading" className="text-2xl font-bold text-navy">
-            Kinetic Suite
+            {tr("Kinetic Suite")}
           </h2>
         </div>
         <p className="mt-2 text-base text-muted-foreground">
-          Two short, optional motor tests. Use them weekly to spot trends.
+          {tr("Two short, optional motor tests. Use them weekly to spot trends.")}
         </p>
 
         <Tabs defaultValue="tap" className="mt-5">
@@ -392,7 +393,7 @@ function ScreeningHub() {
               value="tap"
               className="text-base font-bold px-5 py-2.5 data-[state=active]:bg-navy data-[state=active]:text-navy-foreground rounded-full"
             >
-              <Hand className="h-5 w-5 mr-2" /> Finger-Tapping
+              <Hand className="h-5 w-5 mr-2" /> {tr("Finger-Tapping")}
             </TabsTrigger>
           </TabsList>
           <TabsContent value="tap" className="mt-5">

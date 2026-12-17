@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Check, Lock, Sparkles, Star } from "lucide-react";
 import { useWellness } from "@/lib/wellness-store";
+import { useTr } from "@/lib/i18n";
 
 const CHALLENGES = ["Tremors", "Stiffness", "Balance"] as const;
 const PREFERENCES = [
@@ -21,6 +22,7 @@ const SKINS = [
 ];
 
 export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const tr = useTr();
   const { stars } = useWellness();
   const [step, setStep] = useState(0);
   const [challenges, setChallenges] = useState<string[]>([]);
@@ -39,9 +41,9 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
     <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) reset(); }}>
       <DialogContent className="max-w-2xl bg-card">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-navy">Welcome — let's set you up</DialogTitle>
+          <DialogTitle className="text-2xl text-navy">{tr("Welcome — let's set you up")}</DialogTitle>
           <DialogDescription className="text-base">
-            Step {step + 1} of {steps.length}: {steps[step]}
+            {tr("Step {n} of {t}: {name}", { n: step + 1, t: steps.length, name: tr(steps[step]) })}
           </DialogDescription>
         </DialogHeader>
 
@@ -53,7 +55,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
 
         {step === 0 && (
           <div className="space-y-3">
-            <p className="text-base text-muted-foreground">Select all that apply.</p>
+            <p className="text-base text-muted-foreground">{tr("Select all that apply.")}</p>
             <div className="grid sm:grid-cols-3 gap-3">
               {CHALLENGES.map((c) => {
                 const active = challenges.includes(c);
@@ -67,7 +69,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span>{c}</span>
+                      <span>{tr(c)}</span>
                       {active && <Check className="h-5 w-5" />}
                     </div>
                   </button>
@@ -79,7 +81,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
 
         {step === 1 && (
           <div className="space-y-3">
-            <p className="text-base text-muted-foreground">Pick your preferred exercise style.</p>
+            <p className="text-base text-muted-foreground">{tr("Pick your preferred exercise style.")}</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {PREFERENCES.map((p) => {
                 const active = pref === p.id;
@@ -92,9 +94,9 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                       active ? "border-navy bg-navy text-navy-foreground" : "border-border bg-card text-navy hover:border-navy"
                     }`}
                   >
-                    <div className="text-lg font-bold">{p.label}</div>
+                    <div className="text-lg font-bold">{tr(p.label)}</div>
                     <div className={`text-base mt-1 ${active ? "text-navy-foreground/85" : "text-muted-foreground"}`}>
-                      {p.desc}
+                      {tr(p.desc)}
                     </div>
                   </button>
                 );
@@ -106,7 +108,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
         {step === 2 && (
           <div className="space-y-5">
             <div>
-              <p className="text-base font-semibold text-navy mb-3">Choose your companion</p>
+              <p className="text-base font-semibold text-navy mb-3">{tr("Choose your companion")}</p>
               <div className="grid grid-cols-3 gap-3">
                 {AVATARS.map((a) => {
                   const active = avatar === a.id;
@@ -122,7 +124,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                       <div className={`mx-auto h-20 w-20 rounded-full ${a.color} flex items-center justify-center text-3xl`}>
                         <Sparkles className="h-8 w-8 text-white" />
                       </div>
-                      <div className="mt-2 text-center text-base font-semibold text-navy">{a.label}</div>
+                      <div className="mt-2 text-center text-base font-semibold text-navy">{tr(a.label)}</div>
                     </button>
                   );
                 })}
@@ -131,7 +133,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
 
             <div className="rounded-xl bg-secondary p-4 border border-border">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-base font-bold text-navy">Premium Skins</p>
+                <p className="text-base font-bold text-navy">{tr("Premium Skins")}</p>
                 <div className="flex items-center gap-1 text-sm font-semibold text-navy">
                   <Star className="h-4 w-4 fill-star text-star" />
                   {stars}
@@ -139,8 +141,8 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
               </div>
               <p className="text-sm text-muted-foreground mb-3">
                 {stars >= SKINS[0].cost
-                  ? "You have enough stars to unlock the first tier in the Wellness Store!"
-                  : `Earn ${SKINS[0].cost - stars} more stars to unlock the first tier.`}
+                  ? tr("You have enough stars to unlock the first tier in the Wellness Store!")
+                  : tr("Earn {n} more stars to unlock the first tier.", { n: SKINS[0].cost - stars })}
               </p>
               <div className="grid grid-cols-2 gap-3">
                 {SKINS.map((s) => (
@@ -149,8 +151,8 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                       <Lock className="h-3.5 w-3.5 text-navy-foreground" />
                     </div>
                     <div className="text-3xl">{s.emoji}</div>
-                    <div className="mt-1 text-base font-semibold text-navy">{s.label}</div>
-                    <div className="text-sm text-muted-foreground">{s.cost} stars</div>
+                    <div className="mt-1 text-base font-semibold text-navy">{tr(s.label)}</div>
+                    <div className="text-sm text-muted-foreground">{tr("{n} stars", { n: s.cost })}</div>
                   </div>
                 ))}
               </div>
@@ -166,7 +168,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
             disabled={step === 0}
             className="text-base"
           >
-            Back
+            {tr("Back")}
           </Button>
           {step < steps.length - 1 ? (
             <Button
@@ -175,7 +177,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
               disabled={!canNext}
               className="bg-amber text-amber-foreground hover:bg-amber/90 text-base font-bold"
             >
-              Continue
+              {tr("Continue")}
             </Button>
           ) : (
             <Button
@@ -183,7 +185,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
               onClick={() => onOpenChange(false)}
               className="bg-amber text-amber-foreground hover:bg-amber/90 text-base font-bold"
             >
-              Finish Setup
+              {tr("Finish Setup")}
             </Button>
           )}
         </div>

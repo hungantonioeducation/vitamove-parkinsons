@@ -11,7 +11,7 @@ const ssrEntry = path.join(root, ".output/server/_ssr/ssr.mjs");
 const publicDir = path.join(root, ".output/public");
 
 // Every page that should exist as its own HTML file.
-const routes = ["/", "/dashboard", "/screening", "/rewards", "/community", "/therapy", "/clinician"];
+const routes = ["/", "/dashboard", "/screening", "/rewards", "/community", "/therapy", "/clinician", "/caregiver"];
 
 if (!fs.existsSync(ssrEntry)) {
   console.error(`Missing ${ssrEntry}. Did "npm run build" succeed?`);

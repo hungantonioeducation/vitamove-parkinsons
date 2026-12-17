@@ -5,6 +5,7 @@ import { OnboardingWizard } from "@/components/OnboardingWizard";
 import { ONBOARD_FLAG } from "@/components/ParkerChat";
 import { Activity, ClipboardCheck, Trophy, ArrowRight } from "lucide-react";
 import heroLogo from "@/assets/vitamove-logo.png";
+import { useTr } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const tr = useTr();
   const [open, setOpen] = useState(false);
 
   // Parker's "Begin Onboarding" shortcut sets a flag and navigates here.
@@ -39,12 +41,10 @@ function Index() {
       <section className="grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center py-12 sm:py-20 border-b border-border">
         <div>
           <h1 className="text-4xl sm:text-5xl font-bold text-navy leading-[1.15]">
-            Daily movement support for life with Parkinson's.
+            {tr("Daily movement support for life with Parkinson's.")}
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Guided exercises, a simple daily plan, and progress you can share with your
-            clinician. Designed with movement specialists and built with larger text and
-            slower pacing.
+            {tr("Guided exercises, a simple daily plan, and progress you can share with your clinician. Designed with movement specialists and built with larger text and slower pacing.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button
@@ -52,7 +52,7 @@ function Index() {
               onClick={() => setOpen(true)}
               className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-full"
             >
-              Start onboarding
+              {tr("Start onboarding")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button
@@ -61,7 +61,7 @@ function Index() {
               variant="outline"
               className="text-lg font-semibold px-7 py-6 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
             >
-              <Link to="/dashboard">Go to dashboard</Link>
+              <Link to="/dashboard">{tr("Go to dashboard")}</Link>
             </Button>
           </div>
         </div>
@@ -84,10 +84,10 @@ function Index() {
             <li key={to} className="bg-card">
               <Link to={to} className="group flex h-full flex-col p-6 hover:bg-secondary/60 transition-colors">
                 <Icon className="h-6 w-6 text-teal" />
-                <h2 className="mt-4 text-xl font-bold text-navy">{title}</h2>
-                <p className="mt-2 text-base text-muted-foreground">{desc}</p>
+                <h2 className="mt-4 text-xl font-bold text-navy">{tr(title)}</h2>
+                <p className="mt-2 text-base text-muted-foreground">{tr(desc)}</p>
                 <span className="mt-auto pt-5 inline-flex items-center text-base font-semibold text-navy">
-                  Open
+                  {tr("Open")}
                   <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>

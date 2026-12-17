@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import { todayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
-import { useT, type Key } from "@/lib/i18n";
+import { useT, useTr, type Key } from "@/lib/i18n";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -46,6 +46,7 @@ const TRIAGE: { id: string; label: Key; icon: typeof HeartPulse; recommends: Tas
 ];
 
 function Dashboard() {
+  const tr = useTr();
   const { equippedSkin, focus, tasksDone } = useWellness();
   const t = useT();
   const today = todayKey();
@@ -156,11 +157,11 @@ function Dashboard() {
                   </span>
                   {highlighted && (
                     <span className="rounded-full bg-amber px-2 py-0.5 text-xs font-bold text-amber-foreground">
-                      Recommended
+                      {tr("Recommended")}
                     </span>
                   )}
                   {isMovement && (
-                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">Live AI Hub →</span>
+                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">{tr("Live AI Hub →")}</span>
                   )}
                 </span>
                 <span className="mt-0.5 block text-base text-muted-foreground">{t(task.desc as Key)}</span>

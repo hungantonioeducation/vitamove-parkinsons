@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Check, Lock, Star, Trophy } from "lucide-react";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import { type SkinId, useWellness, wellnessStore } from "@/lib/wellness-store";
@@ -15,8 +16,6 @@ export const Route = createFileRoute("/rewards")({
 
 const SKINS: { id: SkinId; label: string; cost: number; preview: string }[] = [
   { id: "default", label: "Classic Companion", cost: 0, preview: "🌿" },
-  { id: "leopard", label: "Leopard Skin", cost: 160, preview: "🐆" },
-  { id: "seasonal", label: "Seasonal Holiday", cost: 160, preview: "🍂" },
   // Placeholder costs, rising with each tier: adjust when final prices are decided.
   { id: "parker", label: "Parker Cap", cost: 100, preview: "🧢" },
   { id: "santa", label: "Santa Parker", cost: 200, preview: "🎅" },
@@ -26,6 +25,7 @@ const SKINS: { id: SkinId; label: string; cost: number; preview: string }[] = [
 
 function Rewards() {
   const { stars, unlockedSkins, equippedSkin } = useWellness();
+  const [notice, setNotice] = useState<string | null>(null);
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
@@ -58,6 +58,11 @@ function Rewards() {
         {/* Skins Grid */}
         <div>
           <h2 className="text-2xl font-bold text-navy">Companion Skins</h2>
+          {notice && (
+            <p className="mt-2 rounded-lg bg-leaf/10 px-4 py-2 font-semibold text-navy" role="status">
+              {notice}
+            </p>
+          )}
           <div className="mt-4 grid gap-5 sm:grid-cols-3">
             {SKINS.map((s) => {
               const unlocked = unlockedSkins.includes(s.id);
@@ -98,12 +103,23 @@ function Rewards() {
                       >
                         Equip Skin
                       </button>
+                    ) : stars >= s.cost ? (
+                      <button
+                        onClick={() => {
+                          if (wellnessStore.buy(s.id, s.cost)) {
+                            setNotice(`${s.label} unlocked! Equip it below.`);
+                          }
+                        }}
+                        className="w-full rounded-lg bg-amber text-amber-foreground py-2.5 font-bold hover:bg-amber/90 transition"
+                      >
+                        Unlock for {s.cost} stars
+                      </button>
                     ) : (
                       <button
                         disabled
                         className="w-full rounded-lg bg-secondary text-muted-foreground py-2.5 font-bold cursor-not-allowed"
                       >
-                        Needs {Math.max(0, s.cost - stars)} more
+                        Needs {s.cost - stars} more stars
                       </button>
                     )}
                   </div>

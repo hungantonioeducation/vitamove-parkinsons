@@ -1,4 +1,16 @@
 import type { SkinId } from "@/lib/wellness-store";
+import parkerImg from "@/assets/skins/parker.png";
+import santaImg from "@/assets/skins/santa-parker.png";
+import chineseImg from "@/assets/skins/chinese-parker.png";
+import swaggyImg from "@/assets/skins/swaggy-parker.png";
+
+// Artwork skins are shown as images instead of the built-in SVG figure.
+const IMAGE_SKINS: Partial<Record<SkinId, { src: string; label: string }>> = {
+  parker: { src: parkerImg, label: "Parker with cap" },
+  santa: { src: santaImg, label: "Santa Parker" },
+  chinese: { src: chineseImg, label: "Chinese Parker" },
+  swaggy: { src: swaggyImg, label: "Swaggy Parker" },
+};
 
 // Stylized abstract figure inspired by the VitaMove logo. Skin changes
 // the pattern fill of the body silhouette.
@@ -12,6 +24,19 @@ export function AvatarFigure({
   showHalo?: boolean;
 }) {
   const patternId = `pat-${skin}`;
+
+  const image = IMAGE_SKINS[skin];
+  if (image) {
+    return (
+      <img
+        src={image.src}
+        width={size}
+        height={size}
+        alt={`Parker companion — ${image.label}`}
+        style={{ objectFit: "contain" }}
+      />
+    );
+  }
 
   let bodyFill = "url(#bodyGradient)";
   if (skin === "leopard") bodyFill = `url(#${patternId})`;

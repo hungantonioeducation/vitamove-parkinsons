@@ -1,6 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-export type SkinId = "default" | "leopard" | "seasonal";
+export type SkinId =
+  | "default"
+  | "leopard"
+  | "seasonal"
+  | "parker"
+  | "santa"
+  | "chinese"
+  | "swaggy";
 
 type State = {
   stars: number;

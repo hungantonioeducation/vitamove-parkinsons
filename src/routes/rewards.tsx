@@ -17,11 +17,11 @@ const SKINS: { id: SkinId; label: string; cost: number; preview: string }[] = [
   { id: "default", label: "Classic Companion", cost: 0, preview: "🌿" },
   { id: "leopard", label: "Leopard Skin", cost: 160, preview: "🐆" },
   { id: "seasonal", label: "Seasonal Holiday", cost: 160, preview: "🍂" },
-  // Placeholder costs: adjust when the final prices are decided.
-  { id: "parker", label: "Parker Cap", cost: 40, preview: "🧢" },
-  { id: "santa", label: "Santa Parker", cost: 160, preview: "🎅" },
-  { id: "chinese", label: "Chinese Parker", cost: 160, preview: "🧧" },
-  { id: "swaggy", label: "Swaggy Parker", cost: 160, preview: "😎" },
+  // Placeholder costs, rising with each tier: adjust when final prices are decided.
+  { id: "parker", label: "Parker Cap", cost: 100, preview: "🧢" },
+  { id: "santa", label: "Santa Parker", cost: 200, preview: "🎅" },
+  { id: "chinese", label: "Chinese Parker", cost: 300, preview: "🧧" },
+  { id: "swaggy", label: "Swaggy Parker", cost: 400, preview: "😎" },
 ];
 
 function Rewards() {

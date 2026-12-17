@@ -9,7 +9,7 @@ import {
   angleFromTriple,
   drawSkeleton,
   loadPoseTracker,
-  type PoseFrame,
+  type Landmark,
   type PoseTracker,
 } from "@/lib/pose-tracking";
 
@@ -61,7 +61,7 @@ const EXERCISES: Exercise[] = [
     targetAbove: 160,
     alertMsg: (a) => `Extend your arm fully and open your hand wide. (Current: ${a}°)`,
     successMsg: "Amplitude target reached. (+10 Stars)",
-    note: "Measures elbow extension. The camera model tracks arms and body, not individual fingers.",
+    note: "Stand side-on to the camera for an accurate elbow reading. The camera model tracks arms and body, not individual fingers.",
   },
   {
     id: "lsvt",
@@ -182,15 +182,14 @@ function TherapyHub() {
       }
 
       const now = performance.now();
-      const frame: PoseFrame | null = tracker.detect(v, now);
-      drawSkeleton(c, frame?.image ?? null);
+      const lm: Landmark[] | null = tracker.detect(v, now);
+      drawSkeleton(c, lm);
 
       let next: Reading;
-      if (!frame) {
+      if (!lm) {
         next = { angle: null, kind: "info", msg: "Step back so your upper body is in view." };
       } else {
-        // Angles use world landmarks (3D, meters) so depth is included.
-        const a = angleFromTriple(frame.world, ex.joints);
+        const a = angleFromTriple(lm, ex.joints);
         if (a === null) {
           next = { angle: null, kind: "info", msg: "Make sure the joints for this exercise are visible." };
         } else if (a >= ex.targetAbove) {

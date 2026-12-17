@@ -20,7 +20,7 @@ import {
 export const Route = createFileRoute("/therapy")({
   head: () => ({
     meta: [
-      { title: "AI Movement & Dance Therapy Hub — VitaMove" },
+      { title: "AI movement & dance therapy hub — VitaMove" },
       { name: "description", content: "Live AI-guided movement therapy with real-time form analysis." },
     ],
   }),
@@ -39,7 +39,7 @@ type Exercise = {
   video: string | null;
   /** Short instruction shown under the demo video. */
   demoCaption: string;
-  /** Label shown on the video overlay, e.g. "Elbow Angle: 142°" */
+  /** Label shown on the video overlay, e.g. "Elbow angle: 142°" */
   angleLabel: string;
   /** MediaPipe landmark indices for the joint angle (left side; right side is used if left is hidden) */
   joints: Triple;
@@ -54,12 +54,12 @@ type Exercise = {
 const EXERCISES: Exercise[] = [
   {
     id: "hand",
-    title: "Seated Hand Mobility",
-    target: "Hand Dexterity",
+    title: "Seated hand mobility",
+    target: "Hand dexterity",
     icon: Hand,
     video: seatPunchesVideo,
     demoCaption: "Punch across your body with full elbow extension—make every rep BIG.",
-    angleLabel: "Elbow Angle",
+    angleLabel: "Elbow angle",
     joints: [11, 13, 15],
     alertBelow: 130,
     targetAbove: 160,
@@ -74,7 +74,7 @@ const EXERCISES: Exercise[] = [
     icon: Move,
     video: chestOpenerVideo,
     demoCaption: "Pull your elbows back wide to counter forward rounding.",
-    angleLabel: "Shoulder Reach Angle",
+    angleLabel: "Shoulder reach angle",
     joints: [23, 11, 13],
     alertBelow: 110,
     targetAbove: 150,
@@ -294,10 +294,10 @@ function TherapyHub() {
           to="/dashboard"
           className="inline-flex items-center gap-2 text-navy font-semibold hover:underline"
         >
-          <ArrowLeft className="h-5 w-5" /> {zh ? "返回儀表板" : "Back to Dashboard"}
+          <ArrowLeft className="h-5 w-5" /> {zh ? "返回儀表板" : "Back to dashboard"}
         </Link>
         <h1 className="text-2xl sm:text-3xl font-bold text-navy text-right">
-          {zh ? "AI 活動及舞蹈治療中心" : "AI Movement & Dance Therapy Hub"}
+          {zh ? "AI 活動及舞蹈治療中心" : "AI movement & dance therapy hub"}
         </h1>
       </div>
 
@@ -347,7 +347,7 @@ function TherapyHub() {
           {/* Guided demo video (above the live camera) */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-navy">
-              {zh ? "引導示範影片：" : "Guided Demo Video: "}{zh ? ZH_EX[exercise.id].title : exercise.title}
+              {zh ? "引導示範影片：" : "Guided demo video: "}{zh ? ZH_EX[exercise.id].title : exercise.title}
             </h2>
             <div className="mt-2 rounded-lg overflow-hidden border-2 border-border bg-black aspect-video">
               {exercise.video ? (
@@ -404,7 +404,7 @@ function TherapyHub() {
                     disabled={modelState !== "ready"}
                     className="bg-leaf text-white hover:bg-leaf/90"
                   >
-                    {tr("Start Camera")}
+                    {tr("Start camera")}
                   </Button>
                 </div>
               )}
@@ -423,11 +423,11 @@ function TherapyHub() {
               )}
             </div>
 
-            {/* Live AI Form Analysis */}
+            {/* Live AI form analysis */}
             <div className="rounded-lg border-2 border-navy bg-navy text-navy-foreground p-4 flex flex-col">
               <div className="flex items-center gap-2 pb-3 border-b border-white/20">
                 <Sparkles className="h-5 w-5 text-amber" />
-                <h3 className="text-base font-bold">{zh ? "即時 AI 動作分析" : "Live AI Form Analysis"}</h3>
+                <h3 className="text-base font-bold">{zh ? "即時 AI 動作分析" : "Live AI form analysis"}</h3>
                 <button
                   type="button"
                   onClick={() => settingsStore.set({ voiceOn: !settings.voiceOn })}

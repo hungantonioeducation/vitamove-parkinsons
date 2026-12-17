@@ -82,7 +82,7 @@ function RiskScreener() {
       <div className="rounded-lg bg-card border border-border p-8">
         <div className="flex items-center gap-3">
           <Heart className="h-7 w-7 text-leaf" />
-          <h3 className="text-2xl font-bold text-navy">{tr("Screening Complete")}</h3>
+          <h3 className="text-2xl font-bold text-navy">{tr("Screening complete")}</h3>
         </div>
         <p className="mt-3 text-lg text-muted-foreground">
           {tr("You flagged {s} of {t} prodromal markers.", { s: score, t: total })}
@@ -188,7 +188,7 @@ function RiskScreener() {
 function NextStepsCard() {
   const tr = useTr();
   return (
-    <div className="mt-6 rounded-xl border-2 border-navy/20 bg-secondary/40 p-5 sm:p-6">
+    <div className="mt-6 rounded-xl border border-border bg-secondary/40 p-5 sm:p-6">
       <div className="flex items-center gap-2 text-navy">
         <Stethoscope className="h-6 w-6" />
         <h4 className="text-xl font-bold">{tr("Suggested next step")}</h4>
@@ -274,7 +274,7 @@ function FingerTapGame() {
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h3 className="text-2xl font-bold text-navy">
-            {tr("10-Second Alternating Finger-Tap")}
+            {tr("10-second alternating finger-tap")}
           </h3>
           <p className="mt-1 text-base text-muted-foreground">
             {tr("Alternate Left and Right as quickly and evenly as you can.")}
@@ -323,7 +323,7 @@ function FingerTapGame() {
           </div>
         </div>
         <div className="rounded-xl bg-navy text-navy-foreground p-4">
-          <div className="text-sm font-semibold text-navy-foreground/80">{tr("Manual Dexterity Score")}</div>
+          <div className="text-sm font-semibold text-navy-foreground/80">{tr("Manual dexterity score")}</div>
           <div className="text-3xl font-black text-amber tabular-nums">{dexterity}</div>
         </div>
       </div>
@@ -335,7 +335,7 @@ function FingerTapGame() {
           disabled={running}
           className="bg-amber text-amber-foreground hover:bg-amber/90 text-base font-bold px-7"
         >
-          {running ? tr("Tap now…") : done ? tr("Try again") : tr("Start 10-Second Test")}
+          {running ? tr("Tap now…") : done ? tr("Try again") : tr("Start 10-second test")}
         </Button>
       </div>
     </div>
@@ -349,12 +349,12 @@ function ScreeningHub() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-12">
       <header>
-        <div className="inline-flex items-center gap-2 rounded-full bg-leaf/15 text-leaf px-3 py-1 text-sm font-bold">
+        <div className="inline-flex items-center gap-2 rounded-full bg-secondary text-navy px-3 py-1 text-sm font-bold">
           <Heart className="h-4 w-4" />
-          {tr("Gentle Check-In")}
+          {tr("Gentle check-in")}
         </div>
         <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-navy">
-          {tr("Clinical Assessment & Screener Hub")}
+          {tr("Clinical assessment & screener hub")}
         </h1>
         <p className="mt-3 text-lg text-muted-foreground max-w-2xl">
           {tr("A calm space to check in on early prodromal signs and measure motor steadiness. Take your time — there are no wrong answers.")}
@@ -365,7 +365,7 @@ function ScreeningHub() {
         <div className="flex items-center gap-3">
           <ClipboardCheck className="h-7 w-7 text-navy" />
           <h2 id="screener-heading" className="text-2xl font-bold text-navy">
-            {tr("Early Risk Screener · 10 questions")}
+            {tr("Early risk screener · 10 questions")}
           </h2>
         </div>
         <p className="mt-2 text-base text-muted-foreground">
@@ -380,7 +380,7 @@ function ScreeningHub() {
         <div className="flex items-center gap-3">
           <Activity className="h-7 w-7 text-navy" />
           <h2 id="kinetic-heading" className="text-2xl font-bold text-navy">
-            {tr("Kinetic Suite")}
+            {tr("Kinetic suite")}
           </h2>
         </div>
         <p className="mt-2 text-base text-muted-foreground">
@@ -393,7 +393,7 @@ function ScreeningHub() {
               value="tap"
               className="text-base font-bold px-5 py-2.5 data-[state=active]:bg-navy data-[state=active]:text-navy-foreground rounded-full"
             >
-              <Hand className="h-5 w-5 mr-2" /> {tr("Finger-Tapping")}
+              <Hand className="h-5 w-5 mr-2" /> {tr("Finger-tapping")}
             </TabsTrigger>
           </TabsList>
           <TabsContent value="tap" className="mt-5">

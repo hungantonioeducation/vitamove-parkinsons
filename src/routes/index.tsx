@@ -83,7 +83,7 @@ function Index() {
           ].map(({ icon: Icon, to, title, desc }) => (
             <li key={to} className="bg-card">
               <Link to={to} className="group flex h-full flex-col p-6 hover:bg-secondary/60 transition-colors">
-                <Icon className="h-6 w-6 text-teal" />
+                <Icon className="h-6 w-6 text-navy" />
                 <h2 className="mt-4 text-xl font-bold text-navy">{tr(title)}</h2>
                 <p className="mt-2 text-base text-muted-foreground">{tr(desc)}</p>
                 <span className="mt-auto pt-5 inline-flex items-center text-base font-semibold text-navy">

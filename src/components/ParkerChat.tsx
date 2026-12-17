@@ -21,16 +21,16 @@ const PRESETS: { q: string; a: string }[] = [
   },
   {
     q: "How do I earn more stars?",
-    a: "Complete daily tasks on your Dashboard, especially Targeted Movement Therapy. Each session earns stars you can spend in the Rewards store.",
+    a: "Complete daily tasks on your Dashboard, especially Targeted movement therapy. Each session earns stars you can spend in the Rewards store.",
   },
 ];
 
 const SUGGESTIONS = ["Where do I start?", "What should I do today?", "How do I check in?", "Where are my stars?"];
 
 const MENU_ACTIONS: Action[] = [
-  { label: "Daily Dashboard", to: "/dashboard" },
-  { label: "Movement Screening", to: "/screening" },
-  { label: "Wellness Rewards", to: "/rewards" },
+  { label: "Daily dashboard", to: "/dashboard" },
+  { label: "Movement screening", to: "/screening" },
+  { label: "Wellness rewards", to: "/rewards" },
 ];
 
 type Rule = { words: string[]; zh: string[]; reply: Omit<Msg, "from"> };
@@ -51,8 +51,8 @@ const RULES: Rule[] = [
     words: ["clinician", "share with", "report", "care team", "doctor see", "doctor sees", "doctor can see"],
     zh: ["醫生看到", "分享給", "報告", "照顧團隊", "臨床"],
     reply: {
-      text: "The Clinician View shows how a care team could review progress over time. The charts there are demo data for now. Your doctor decides what to do with any information.",
-      actions: [{ label: "Open Clinician View", to: "/clinician" }],
+      text: "The Clinician view shows how a care team could review progress over time. The charts there are demo data for now. Your doctor decides what to do with any information.",
+      actions: [{ label: "Open Clinician view", to: "/clinician" }],
     },
   },
   {
@@ -73,39 +73,39 @@ const RULES: Rule[] = [
     zh: ["造型", "帽", "夥伴", "聖誕", "中國風", "酷炫"],
     reply: {
       text: "Parker Cap is free. Santa Parker costs 150 stars, Chinese Parker 300 and Swaggy Parker 450. Pick one in the Rewards store and it will show on your dashboard and chat.",
-      actions: [{ label: "Open Wellness Rewards", to: "/rewards" }],
+      actions: [{ label: "Open Wellness rewards", to: "/rewards" }],
     },
   },
   {
     words: ["reward", "star", "point", "badge", "celebrat", "prize"],
     zh: ["獎勵", "星星", "積分", "徽章", "慶祝", "獎品"],
     reply: {
-      text: "To see your stars and unlock companion skins, open Wellness Rewards. Stars are earned by completing routines and check-ins.",
-      actions: [{ label: "Open Wellness Rewards", to: "/rewards" }],
+      text: "To see your stars and unlock companion skins, open Wellness rewards. Stars are earned by completing routines and check-ins.",
+      actions: [{ label: "Open Wellness rewards", to: "/rewards" }],
     },
   },
   {
     words: ["camera", " pose", " form", "posture", "elbow", "tracking"],
     zh: ["鏡頭", "攝影機", "姿勢", "手肘", "追蹤"],
     reply: {
-      text: "Targeted Movement Therapy can use your camera to check your posture. Allow camera access when asked, and stand side-on for the elbow reading. The camera tracks arms and body, not individual fingers.",
-      actions: [{ label: "Open Targeted Movement Therapy", to: "/therapy" }],
+      text: "Targeted movement therapy can use your camera to check your posture. Allow camera access when asked, and stand side-on for the elbow reading. The camera tracks arms and body, not individual fingers.",
+      actions: [{ label: "Open Targeted movement therapy", to: "/therapy" }],
     },
   },
   {
     words: ["screen", "check-in", "check in", "checkin", "how i feel", "feel today", "assess", " test", "finger"],
     zh: ["評估", "記錄", "感覺", "測試", "敲擊", "手指"],
     reply: {
-      text: "Movement Screening is a quick check-in about how you feel today, plus a 10-second finger-tap test. Answer honestly. The results are for tracking changes, not diagnosis.",
-      actions: [{ label: "Open Movement Screening", to: "/screening" }],
+      text: "Movement screening is a quick check-in about how you feel today, plus a 10-second finger-tap test. Answer honestly. The results are for tracking changes, not diagnosis.",
+      actions: [{ label: "Open Movement screening", to: "/screening" }],
     },
   },
   {
     words: ["exercise", "therapy", "workout", "movement", "routine to do", "what do i do"],
     zh: ["運動", "訓練", "活動", "練習", "做什麼"],
     reply: {
-      text: "Targeted Movement Therapy has guided seated exercises. Move at a comfortable pace, and stop if anything hurts. Your plan on the Dashboard lists today's tasks.",
-      actions: [{ label: "Open Targeted Movement Therapy", to: "/therapy" }, { label: "Go to Daily Dashboard", to: "/dashboard" }],
+      text: "Targeted movement therapy has guided seated exercises. Move at a comfortable pace, and stop if anything hurts. Your plan on the Dashboard lists today's tasks.",
+      actions: [{ label: "Open Targeted movement therapy", to: "/therapy" }, { label: "Go to Daily dashboard", to: "/dashboard" }],
     },
   },
   {
@@ -155,8 +155,8 @@ const RULES: Rule[] = [
     words: ["daily", "today", "streak", "reminder", "schedule", "dashboard", "plan", "routine"],
     zh: ["每日", "今天", "連續", "提醒", "時間表", "儀表板", "計劃", "日常"],
     reply: {
-      text: "Your Daily Dashboard shows today's routine, your streak, and reminders. Start there each morning.",
-      actions: [{ label: "Go to Daily Dashboard", to: "/dashboard" }],
+      text: "Your Daily dashboard shows today's routine, your streak, and reminders. Start there each morning.",
+      actions: [{ label: "Go to Daily dashboard", to: "/dashboard" }],
     },
   },
   {

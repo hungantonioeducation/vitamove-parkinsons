@@ -105,14 +105,14 @@ function ClinicalReport() {
 export const Route = createFileRoute("/clinician")({
   head: () => ({
     meta: [
-      { title: "Clinician Portal — VitaMove Parkinson's" },
+      { title: "Clinician portal — VitaMove Parkinson's" },
       { name: "description", content: "EMR-style clinician view of patient movement, adherence, and dexterity trends." },
     ],
   }),
   component: ClinicianPage,
 });
 
-// ---- Chart 1: Today's Plan completion, last 7 days --------------------------
+// ---- Chart 1: Today's plan completion, last 7 days --------------------------
 // Matches the 4 tasks on the patient dashboard checklist. Demo values.
 const COMPLETED_PER_DAY = [2, 3, 2, 4, 3, 3, 2]; // out of 4 tasks
 function CompletionChart() {
@@ -147,9 +147,9 @@ function CompletionChart() {
 }
 
 // ---- Chart 1b: Exercise targets vs. average reached -------------------------
-// Targets come from the Movement Hub thresholds (targetAbove). Averages are demo values.
+// Targets come from the Movement hub thresholds (targetAbove). Averages are demo values.
 const EXERCISE_TARGETS = [
-  { name: "Seated Hand Mobility", measure: "Elbow extension", target: 160, average: 148 },
+  { name: "Seated hand mobility", measure: "Elbow extension", target: 160, average: 148 },
   { name: "LSVT BIG Reaching", measure: "Hip → shoulder → elbow", target: 150, average: 136 },
 ];
 function ExerciseTargets() {
@@ -189,9 +189,9 @@ function ExerciseTargets() {
 // ---- Chart 2: "What hurts most today?" symptom focus -----------------------
 // Counts of the triage options patients pick on the dashboard. Demo values.
 const SYMPTOM_FOCUS = [
-  { label: "Stiff Joints", count: 9, note: "Suggests movement therapy" },
+  { label: "Stiff joints", count: 9, note: "Suggests movement therapy" },
   { label: "Tremors", count: 6, note: "Suggests the medication checklist" },
-  { label: "Low Energy", count: 4, note: "Suggests the daily symptom log" },
+  { label: "Low energy", count: 4, note: "Suggests the daily symptom log" },
 ];
 function SymptomFocus() {
   const tr = useTr();
@@ -224,17 +224,19 @@ function ClinicianPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
       <ClinicalReport />
+      <p className="text-sm text-muted-foreground">{tr("Sample data for illustration. Not patient records. No personal health data is sent from this page.")}</p>
+
       {/* Patient summary */}
-      <section className="rounded-lg border-2 border-navy bg-card p-6">
+      <section className="rounded-lg border border-border bg-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-bold text-leaf">{tr("Clinician Portal · EMR")}</div>
+            <div className="text-xs font-bold uppercase tracking-wide text-navy/60">{tr("Clinician portal · EMR")}</div>
             <h1 className="text-2xl sm:text-3xl font-bold text-navy mt-1">
-              {tr("Patient Reference Profile: ID #4402")}
+              {tr("Patient reference profile: ID #4402")}
             </h1>
             <p className="mt-2 text-base text-muted-foreground">
-              {tr("Current Diagnostic Status:")} <span className="font-semibold text-navy">{tr("Hoehn & Yahr Stage II")}</span> ·
-              <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2.5 py-0.5 text-sm font-semibold">{tr("Treatment Window Optimization Active")}</span>
+              {tr("Current diagnostic status:")} <span className="font-semibold text-navy">{tr("Hoehn & Yahr Stage II")}</span> ·
+              <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-secondary text-navy px-2.5 py-0.5 text-sm font-semibold">{tr("Treatment window optimization active")}</span>
             </p>
           </div>
           <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
@@ -247,7 +249,7 @@ function ClinicianPage() {
       <section className="rounded-lg border-2 border-flame/60 bg-flame/10 p-5 flex gap-4">
         <AlertTriangle className="h-8 w-8 text-flame shrink-0 mt-0.5" />
         <div>
-          <div className="font-bold text-navy">{tr("Alert Triggered")}</div>
+          <div className="font-bold text-navy">{tr("Alert triggered")}</div>
           <p className="text-base text-navy/90">
             {tr("10-Question Risk Screener flagged high-risk prodromal signs. Automated recommendation sent for local psychiatric consultation.")}
           </p>
@@ -259,7 +261,7 @@ function ClinicianPage() {
         <div className="lg:col-span-2 rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <BarChart3 className="h-5 w-5 text-navy" />
-            <h2 className="text-xl font-bold text-navy">{tr("Daily Plan Completion")}</h2>
+            <h2 className="text-xl font-bold text-navy">{tr("Daily plan completion")}</h2>
             <span className="ml-auto text-sm text-muted-foreground">{tr("Last 7 days")}</span>
           </header>
           <CompletionChart />
@@ -271,7 +273,7 @@ function ClinicianPage() {
         <div className="rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <HeartPulse className="h-5 w-5 text-navy" />
-            <h2 className="text-xl font-bold text-navy">{tr("What Hurts Most Today?")}</h2>
+            <h2 className="text-xl font-bold text-navy">{tr("What hurts most today?")}</h2>
             <span className="ml-auto text-sm text-muted-foreground">{tr("Last 14 days")}</span>
           </header>
           <SymptomFocus />
@@ -283,19 +285,15 @@ function ClinicianPage() {
         <div className="rounded-lg border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
             <Target className="h-5 w-5 text-navy" />
-            <h2 className="text-xl font-bold text-navy">{tr("Movement Targets vs. Reached")}</h2>
+            <h2 className="text-xl font-bold text-navy">{tr("Movement targets vs. reached")}</h2>
           </header>
           <ExerciseTargets />
           <p className="mt-4 text-sm text-muted-foreground">
-            {tr("Average peak joint angle across recent sessions, against the target set in the Movement Hub.")}
+            {tr("Average peak joint angle across recent sessions, against the target set in the Movement hub.")}
           </p>
         </div>
       </section>
 
-      <section className="rounded-lg border border-border bg-secondary/50 p-5 flex items-center gap-3 text-sm text-muted-foreground">
-        <FileText className="h-5 w-5" />
-        {tr("Demo data only — the charts show sample values, not real patient records. No PHI is transmitted from this view.")}
-      </section>
     </div>
   );
 }

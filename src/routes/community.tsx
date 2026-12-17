@@ -10,7 +10,7 @@ const SKIN_NAME: Record<SkinId, string> = { default: "Parker Cap", santa: "Santa
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Community Hub — VitaMove Parkinson's" },
+      { title: "Community hub — VitaMove Parkinson's" },
       { name: "description", content: "Leaderboards and community circles for people living with Parkinson's." },
     ],
   }),
@@ -46,22 +46,22 @@ function CommunityPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
       <header>
-        <div className="text-xs font-bold text-leaf">{tr("Community Hub")}</div>
+        <div className="text-xs font-bold uppercase tracking-wide text-navy/60">{tr("Community hub")}</div>
         <h1 className="text-3xl sm:text-4xl font-bold text-navy mt-1">{tr("You're not moving alone.")}</h1>
         <p className="mt-2 text-base text-muted-foreground max-w-2xl">
-          {tr("Cheer on fellow members and share what's working. Every kind word earns Wellness Stars.")}
+          {tr("Cheer on fellow members and share what's working. Every kind word earns Wellness stars.")}
         </p>
       </header>
 
       {/* Sub-tabs */}
-      <div role="tablist" className="inline-flex max-w-full flex-wrap rounded-xl border-2 border-navy p-1 bg-card">
+      <div role="tablist" className="inline-flex max-w-full flex-wrap rounded-xl border border-border p-1 bg-card">
         <button
           role="tab"
           aria-selected={tab === "leaderboard"}
           onClick={() => setTab("leaderboard")}
           className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "leaderboard" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
-          <Trophy className="h-5 w-5" /> {tr("Daily Challenge Leaderboard")}
+          <Trophy className="h-5 w-5" /> {tr("Daily challenge leaderboard")}
         </button>
         <button
           role="tab"
@@ -69,7 +69,7 @@ function CommunityPage() {
           onClick={() => setTab("circles")}
           className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "circles" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
-          <Users className="h-5 w-5" /> {tr("Community Circles")}
+          <Users className="h-5 w-5" /> {tr("Community circles")}
         </button>
       </div>
 
@@ -98,7 +98,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
   const encourage = (m: Member) => {
     if (sentToday(m.username)) return;
     if (wellnessStore.awardDaily(`encourage:${m.username}`, 5, 5) === 0) return;
-    onEncourage(tr("🎉 Support Sent! You encouraged {u} and earned +5 Wellness Stars for fostering community!", { u: m.username }));
+    onEncourage(tr("🎉 Support Sent! You encouraged {u} and earned +5 Wellness stars for fostering community!", { u: m.username }));
   };
 
   return (
@@ -141,7 +141,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
               disabled={sentToday(m.username)}
               className="rounded-full bg-amber text-amber-foreground border-2 border-navy px-4 py-2.5 font-bold text-base hover:brightness-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {sentToday(m.username) ? tr("Sent ✓") : tr("Send Encouragement")}
+              {sentToday(m.username) ? tr("Sent ✓") : tr("Send encouragement")}
             </button>
           </li>
         ))}
@@ -169,7 +169,7 @@ function Circles() {
 
   return (
     <section className="space-y-4">
-      <form onSubmit={submit} className="rounded-lg border-2 border-navy bg-card p-4 space-y-3">
+      <form onSubmit={submit} className="rounded-lg border border-border bg-card p-4 space-y-3">
         <div className="flex items-center gap-3">
           <AvatarFigure skin={equippedSkin} size={64} showHalo={false} />
           <label htmlFor="post" className="font-bold text-navy">{tr("Share with your circle")}</label>
@@ -188,7 +188,7 @@ function Circles() {
             disabled={!draft.trim()}
             className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-2.5 font-bold hover:opacity-90 transition disabled:opacity-50"
           >
-            <Send className="h-5 w-5" /> {tr("Post to Circle")}
+            <Send className="h-5 w-5" /> {tr("Post to circle")}
           </button>
         </div>
       </form>

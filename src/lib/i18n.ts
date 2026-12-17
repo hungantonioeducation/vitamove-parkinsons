@@ -1,4 +1,5 @@
 import { useSettings, type Lang } from "@/lib/settings-store";
+import { ZH as PAGE_ZH } from "@/lib/zh";
 
 /* Chinese is Traditional, as used in Hong Kong. Pages not listed here stay in English. */
 const EN = {
@@ -218,4 +219,24 @@ export function translate(lang: Lang, key: Key, vars?: Record<string, string | n
 export function useT() {
   const { lang } = useSettings();
   return (key: Key, vars?: Record<string, string | number>) => translate(lang, key, vars);
+}
+
+/** Translate an English UI string for a language. Unknown strings stay in English. Vars replace {name} parts. */
+export function translateEn(lang: Lang, en: string, vars?: Record<string, string | number>): string {
+  let text = lang === "zh" && PAGE_ZH[en] ? PAGE_ZH[en] : en;
+  if (vars) for (const [k, v] of Object.entries(vars)) text = text.split(`{${k}}`).join(String(v));
+  return text;
+}
+
+/**
+ * Hook: a translator bound to the current language. Uses the hydration-safe settings hook,
+ * so server-rendered and first-client-rendered text match.
+ */
+export function useTr() {
+  const { lang } = useSettings();
+  return (en: string, vars?: Record<string, string | number>) => translateEn(lang, en, vars);
+}
+
+export function useLang(): Lang {
+  return useSettings().lang;
 }

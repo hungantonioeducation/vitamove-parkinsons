@@ -70,6 +70,7 @@ export const settingsStore = {
   },
 };
 
+/** The server renders English. During hydration React uses the server snapshot (English) and then switches. */
 export function useSettings() {
-  return useSyncExternalStore(settingsStore.subscribe, settingsStore.get, settingsStore.get);
+  return useSyncExternalStore(settingsStore.subscribe, settingsStore.get, () => DEFAULTS);
 }

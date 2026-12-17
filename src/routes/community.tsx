@@ -3,6 +3,9 @@ import { useState } from "react";
 import { AvatarFigure } from "@/components/AvatarFigure";
 import { emit, todayKey, useWellness, wellnessStore, type SkinId } from "@/lib/wellness-store";
 import { Flame, Star, Send, Users, Trophy, PartyPopper } from "lucide-react";
+import { useTr } from "@/lib/i18n";
+
+const SKIN_NAME: Record<SkinId, string> = { default: "Parker Cap", santa: "Santa Parker", chinese: "Chinese Parker", swaggy: "Swaggy Parker" };
 
 export const Route = createFileRoute("/community")({
   head: () => ({
@@ -31,6 +34,7 @@ const SEED_POSTS: Post[] = [
 ];
 
 function CommunityPage() {
+  const tr = useTr();
   const [tab, setTab] = useState<"leaderboard" | "circles">("leaderboard");
   const [banner, setBanner] = useState<string | null>(null);
 
@@ -42,10 +46,10 @@ function CommunityPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
       <header>
-        <div className="text-xs font-bold text-leaf">Community Hub</div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-navy mt-1">You're not moving alone.</h1>
+        <div className="text-xs font-bold text-leaf">{tr("Community Hub")}</div>
+        <h1 className="text-3xl sm:text-4xl font-bold text-navy mt-1">{tr("You're not moving alone.")}</h1>
         <p className="mt-2 text-base text-muted-foreground max-w-2xl">
-          Cheer on fellow members and share what's working. Every kind word earns Wellness Stars.
+          {tr("Cheer on fellow members and share what's working. Every kind word earns Wellness Stars.")}
         </p>
       </header>
 
@@ -57,7 +61,7 @@ function CommunityPage() {
           onClick={() => setTab("leaderboard")}
           className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "leaderboard" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
-          <Trophy className="h-5 w-5" /> Daily Challenge Leaderboard
+          <Trophy className="h-5 w-5" /> {tr("Daily Challenge Leaderboard")}
         </button>
         <button
           role="tab"
@@ -65,7 +69,7 @@ function CommunityPage() {
           onClick={() => setTab("circles")}
           className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "circles" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
-          <Users className="h-5 w-5" /> Community Circles
+          <Users className="h-5 w-5" /> {tr("Community Circles")}
         </button>
       </div>
 
@@ -87,23 +91,24 @@ function CommunityPage() {
 }
 
 function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
+  const tr = useTr();
   // Each member can be encouraged for 5 stars once per day. The record is saved, so reloading can't reset it.
   const { daily } = useWellness();
   const sentToday = (username: string) => (daily[`${todayKey()}|encourage:${username}`] ?? 0) > 0;
   const encourage = (m: Member) => {
     if (sentToday(m.username)) return;
     if (wellnessStore.awardDaily(`encourage:${m.username}`, 5, 5) === 0) return;
-    onEncourage(`🎉 Support Sent! You encouraged ${m.username} and earned +5 Wellness Stars for fostering community!`);
+    onEncourage(tr("🎉 Support Sent! You encouraged {u} and earned +5 Wellness Stars for fostering community!", { u: m.username }));
   };
 
   return (
     <section className="rounded-lg border border-border bg-card overflow-hidden">
       <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-3 bg-secondary/60 text-sm font-bold text-navy">
-        <span>Rank</span>
-        <span>Member</span>
-        <span className="hidden sm:block">Streak</span>
-        <span className="hidden sm:block">Stars</span>
-        <span className="sr-only">Action</span>
+        <span>{tr("Rank")}</span>
+        <span>{tr("Member")}</span>
+        <span className="hidden sm:block">{tr("Streak")}</span>
+        <span className="hidden sm:block">{tr("Stars")}</span>
+        <span className="sr-only">{tr("Action")}</span>
       </div>
       <ul>
         {LEADERBOARD.map((m, i) => (
@@ -118,15 +123,15 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
               </div>
               <div className="min-w-0">
                 <div className="font-bold text-navy truncate">{m.username}</div>
-                <div className="text-sm text-muted-foreground capitalize">{m.skin} skin</div>
+                <div className="text-sm text-muted-foreground">{tr(SKIN_NAME[m.skin])}</div>
                 <div className="mt-1 flex flex-wrap gap-3 text-sm font-bold sm:hidden">
-                  <span className="text-flame">{m.streak}d streak</span>
-                  <span className="text-navy">{m.stars} stars</span>
+                  <span className="text-flame">{tr("{n}d streak", { n: m.streak })}</span>
+                  <span className="text-navy">{tr("{n} stars", { n: m.stars })}</span>
                 </div>
               </div>
             </div>
             <span className="hidden sm:inline-flex items-center gap-1 font-bold text-flame">
-              <Flame className="h-5 w-5" /> {m.streak}d
+              <Flame className="h-5 w-5" /> {tr("{n}d", { n: m.streak })}
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 font-bold text-navy tabular-nums">
               <Star className="h-5 w-5 fill-star text-star" /> {m.stars}
@@ -136,7 +141,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
               disabled={sentToday(m.username)}
               className="rounded-full bg-amber text-amber-foreground border-2 border-navy px-4 py-2.5 font-bold text-base hover:brightness-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {sentToday(m.username) ? "Sent ✓" : "Send Encouragement"}
+              {sentToday(m.username) ? tr("Sent ✓") : tr("Send Encouragement")}
             </button>
           </li>
         ))}
@@ -146,6 +151,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
 }
 
 function Circles() {
+  const tr = useTr();
   const { equippedSkin } = useWellness();
   const [posts, setPosts] = useState<Post[]>(SEED_POSTS);
   const [draft, setDraft] = useState("");
@@ -166,13 +172,13 @@ function Circles() {
       <form onSubmit={submit} className="rounded-lg border-2 border-navy bg-card p-4 space-y-3">
         <div className="flex items-center gap-3">
           <AvatarFigure skin={equippedSkin} size={64} showHalo={false} />
-          <label htmlFor="post" className="font-bold text-navy">Share with your circle</label>
+          <label htmlFor="post" className="font-bold text-navy">{tr("Share with your circle")}</label>
         </div>
         <textarea
           id="post"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="How did today's movement go? What helped?"
+          placeholder={tr("How did today's movement go? What helped?")}
           rows={3}
           className="w-full rounded-xl border-2 border-border bg-background p-3 text-base focus:outline-none focus:border-navy resize-none"
         />
@@ -182,7 +188,7 @@ function Circles() {
             disabled={!draft.trim()}
             className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-2.5 font-bold hover:opacity-90 transition disabled:opacity-50"
           >
-            <Send className="h-5 w-5" /> Post to Circle
+            <Send className="h-5 w-5" /> {tr("Post to Circle")}
           </button>
         </div>
       </form>
@@ -198,10 +204,10 @@ function Circles() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2">
-                <span className="font-bold text-navy">{p.author}</span>
-                <span className="text-sm text-muted-foreground">· {p.time}</span>
+                <span className="font-bold text-navy">{tr(p.author)}</span>
+                <span className="text-sm text-muted-foreground">· {tr(p.time)}</span>
               </div>
-              <p className="mt-1 text-base leading-relaxed">{p.text}</p>
+              <p className="mt-1 text-base leading-relaxed">{tr(p.text)}</p>
             </div>
           </li>
         ))}

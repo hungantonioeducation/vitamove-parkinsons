@@ -66,7 +66,7 @@ const RULES: Rule[] = [
   {
     words: ["skin", "costume", "cap", "companion", "santa", "chinese", "swaggy"],
     reply: {
-      text: "Parker Cap is free. Santa Parker costs 100 stars, Chinese Parker 200 and Swaggy Parker 300. Pick one in the Rewards store and it will show on your dashboard and chat.",
+      text: "Parker Cap is free. Santa Parker costs 150 stars, Chinese Parker 300 and Swaggy Parker 450. Pick one in the Rewards store and it will show on your dashboard and chat.",
       actions: [{ label: "Open Wellness Rewards", to: "/rewards" }],
     },
   },

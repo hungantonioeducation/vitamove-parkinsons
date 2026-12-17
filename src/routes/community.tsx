@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AvatarFigure } from "@/components/AvatarFigure";
-import { emit, useWellness, wellnessStore, type SkinId } from "@/lib/wellness-store";
+import { emit, todayKey, useWellness, wellnessStore, type SkinId } from "@/lib/wellness-store";
 import { Flame, Star, Send, Users, Trophy, PartyPopper } from "lucide-react";
 
 export const Route = createFileRoute("/community")({
@@ -87,11 +87,12 @@ function CommunityPage() {
 }
 
 function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
-  const [sent, setSent] = useState<Record<string, boolean>>({});
+  // Each member can be encouraged for 5 stars once per day. The record is saved, so reloading can't reset it.
+  const { daily } = useWellness();
+  const sentToday = (username: string) => (daily[`${todayKey()}|encourage:${username}`] ?? 0) > 0;
   const encourage = (m: Member) => {
-    if (sent[m.username]) return;
-    wellnessStore.addStars(5);
-    setSent((s) => ({ ...s, [m.username]: true }));
+    if (sentToday(m.username)) return;
+    if (wellnessStore.awardDaily(`encourage:${m.username}`, 5, 5) === 0) return;
     onEncourage(`🎉 Support Sent! You encouraged ${m.username} and earned +5 Wellness Stars for fostering community!`);
   };
 
@@ -132,10 +133,10 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
             </span>
             <button
               onClick={() => encourage(m)}
-              disabled={sent[m.username]}
+              disabled={sentToday(m.username)}
               className="rounded-full bg-amber text-amber-foreground border-2 border-navy px-4 py-2.5 font-bold text-base hover:brightness-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {sent[m.username] ? "Sent ✓" : "Send Encouragement"}
+              {sentToday(m.username) ? "Sent ✓" : "Send Encouragement"}
             </button>
           </li>
         ))}

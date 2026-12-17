@@ -29,13 +29,22 @@ export function SiteHeader() {
               { to: "/rewards", label: "Rewards" },
               { to: "/clinician", label: "Clinician View" },
               { to: "/community", label: "Community" },
+              { to: "/therapy", label: "Movement Hub", highlight: true },
             ].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
-                activeProps={{ className: "px-4 py-2 rounded-lg bg-navy text-navy-foreground" }}
+                className={
+                  item.highlight
+                    ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold shadow-sm hover:bg-amber/90 transition"
+                    : "px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
+                }
+                activeProps={{
+                  className: item.highlight
+                    ? "px-4 py-2 rounded-lg bg-navy text-navy-foreground font-bold"
+                    : "px-4 py-2 rounded-lg bg-navy text-navy-foreground",
+                }}
               >
                 {item.label}
               </Link>
@@ -63,6 +72,15 @@ export function SiteHeader() {
               </span>
             </div>
           </div>
+        </div>
+        {/* Phones: the main nav is hidden, so show the Movement Hub link here. */}
+        <div className="md:hidden border-t border-border px-4 py-2">
+          <Link
+            to="/therapy"
+            className="block rounded-lg bg-amber text-amber-foreground text-center font-bold py-2.5 shadow-sm"
+          >
+            Movement Hub
+          </Link>
         </div>
       </div>
     </header>

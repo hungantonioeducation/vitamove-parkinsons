@@ -23,7 +23,7 @@ export function SiteHeader() {
           </Link>
 
 
-          <div className="flex items-center gap-2 sm:gap-3" aria-label="Your wellness tracking">
+          <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3" aria-label="Your wellness tracking">
             <Link
               to="/rewards"
               className="hidden sm:flex items-center rounded-full bg-card border-2 border-navy p-1 hover:scale-105 transition"
@@ -37,7 +37,8 @@ export function SiteHeader() {
             >
               <Flame className="h-5 w-5 text-flame" aria-hidden />
               <span className="text-base font-bold text-navy whitespace-nowrap">
-                7-Day Streak
+                <span className="hidden sm:inline">7-Day Streak</span>
+                <span className="sm:hidden">7-day</span>
               </span>
             </div>
             <div
@@ -47,7 +48,9 @@ export function SiteHeader() {
             >
               <Star className="h-5 w-5 fill-navy text-navy" aria-hidden />
               <span className="text-base font-bold text-amber-foreground whitespace-nowrap tabular-nums">
-                Wellness Stars: {stars}
+                <span className="hidden sm:inline">Wellness Stars: </span>
+                {stars}
+                <span className="sm:hidden"> ★</span>
               </span>
             </div>
           </div>

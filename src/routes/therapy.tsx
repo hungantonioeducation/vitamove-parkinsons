@@ -238,7 +238,7 @@ function TherapyHub() {
         </h1>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,360px)_1fr] gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,360px)_1fr] gap-6">
         {/* LEFT — Exercise selection */}
         <aside className="space-y-3">
           <h2 className="text-lg font-bold text-navy">Choose your exercise</h2>
@@ -391,7 +391,7 @@ function TherapyHub() {
           <div className="pt-2">
             <Button
               onClick={finishSession}
-              className="w-full text-lg sm:text-xl font-bold py-7 rounded-2xl bg-amber text-amber-foreground hover:bg-amber/90 shadow-lg border-2 border-amber"
+              className="w-full whitespace-normal text-center text-lg sm:text-xl font-bold py-7 rounded-2xl bg-amber text-amber-foreground hover:bg-amber/90 shadow-lg border-2 border-amber"
             >
               🌟 Finish Session & Claim Rewards
             </Button>

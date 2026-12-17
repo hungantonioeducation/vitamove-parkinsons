@@ -9,14 +9,14 @@ import { on, useWellness } from "@/lib/wellness-store";
 
 export const ONBOARD_FLAG = "vitamove.openOnboarding";
 
-type AppRoute = "/" | "/dashboard" | "/screening" | "/rewards" | "/therapy";
+type AppRoute = "/" | "/dashboard" | "/screening" | "/rewards" | "/therapy" | "/community" | "/clinician";
 type Action = { label: string; to?: AppRoute; onboard?: boolean };
-type Msg = { from: "parker" | "user"; text: string; actions?: Action[] };
+type Msg = { from: "parker" | "user"; text: string; actions?: Action[]; urgent?: boolean };
 
 const PRESETS: { q: string; a: string }[] = [
   {
     q: "What are tremors?",
-    a: "Tremors are involuntary, rhythmic shaking, often in the hands at rest. Gentle seated movement and slow breathing can help you feel more in control day to day over time.",
+    a: "Tremors are involuntary, rhythmic shaking, often in the hands at rest. Gentle seated movement and slow breathing can help you feel more in control day to day. If your tremor is changing or worrying you, talk to your doctor.",
   },
   {
     q: "How do I earn more stars?",
@@ -32,40 +32,131 @@ const MENU_ACTIONS: Action[] = [
   { label: "Wellness Rewards", to: "/rewards" },
 ];
 
-function getAdvice(raw: string): Omit<Msg, "from"> {
-  const q = raw.toLowerCase();
-  const has = (...words: string[]) => words.some((w) => q.includes(w));
-  if (has("start", "begin", "onboard", "new here", "set up", "setup", "sign up", "first")) {
-    return {
+type Rule = { words: string[]; reply: Omit<Msg, "from"> };
+
+const DOCTOR_LINE = "I can't give medical advice, and VitaMove doesn't diagnose or change treatment. Please check with your doctor or pharmacist. Your Dashboard and Screening history can help you describe how you've been.";
+
+// Checked in order. Emergencies come first, then anything medical goes to a doctor.
+const RULES: Rule[] = [
+  {
+    words: ["fell", "fall", "fallen", "chest pain", "can't breathe", "cannot breathe", "trouble breathing", "stroke", "faint", "unconscious", "seizure", "bleeding", "suicid", "hurt myself", "end my life", "overdose"],
+    reply: {
+      urgent: true,
+      text: "If this is an emergency, call 999 now. If you have fallen, are injured, or feel very unwell, get medical help straight away. Please don't wait for an app to tell you what to do.",
+    },
+  },
+  {
+    words: ["clinician", "share with", "report", "care team", "doctor see", "doctor sees", "doctor can see"],
+    reply: {
+      text: "The Clinician View shows how a care team could review progress over time. The charts there are demo data for now. Your doctor decides what to do with any information.",
+      actions: [{ label: "Open Clinician View", to: "/clinician" }],
+    },
+  },
+  {
+    words: ["medic", "pill", "dose", "dosage", "prescri", "side effect", "diagnos", "symptom", "pain", "worse", "blood pressure", "surgery", "treatment", "sleep", "hallucin", "confus", "dizzy", "depress", "anxi", "diet", "food", "supplement", "drug", "levodopa", "tremor", "doctor"],
+    reply: { text: DOCTOR_LINE },
+  },
+  {
+    words: ["start", "begin", "onboard", "new here", "set up", "setup", "sign up", "first"],
+    reply: {
       text: "Welcome! The best first step is onboarding. It takes about two minutes and personalizes your plan. You can skip it any time.",
       actions: [{ label: "Begin Onboarding", onboard: true }, { label: "Skip to Dashboard", to: "/dashboard" }],
-    };
-  }
-  if (has("reward", "star", "skin", "point", "badge", "celebrat", "prize")) {
-    return {
+    },
+  },
+  {
+    words: ["skin", "costume", "cap", "companion", "santa", "chinese", "swaggy"],
+    reply: {
+      text: "Parker Cap is free. Santa Parker costs 100 stars, Chinese Parker 200 and Swaggy Parker 300. Pick one in the Rewards store and it will show on your dashboard and chat.",
+      actions: [{ label: "Open Wellness Rewards", to: "/rewards" }],
+    },
+  },
+  {
+    words: ["reward", "star", "point", "badge", "celebrat", "prize"],
+    reply: {
       text: "To see your stars and unlock companion skins, open Wellness Rewards. Stars are earned by completing routines and check-ins.",
       actions: [{ label: "Open Wellness Rewards", to: "/rewards" }],
-    };
-  }
-  if (has("screen", "check-in", "check in", "checkin", "how i feel", "feel today", "assess", "test", "symptom")) {
-    return {
-      text: "Movement Screening is a quick check-in about how you feel today. Your plan adjusts based on your answers, so answer honestly.",
+    },
+  },
+  {
+    words: ["camera", " pose", " form", "posture", "elbow", "tracking"],
+    reply: {
+      text: "Targeted Movement Therapy can use your camera to check your posture. Allow camera access when asked, and stand side-on for the elbow reading. The camera tracks arms and body, not individual fingers.",
+      actions: [{ label: "Open Targeted Movement Therapy", to: "/therapy" }],
+    },
+  },
+  {
+    words: ["screen", "check-in", "check in", "checkin", "how i feel", "feel today", "assess", " test", "finger"],
+    reply: {
+      text: "Movement Screening is a quick check-in about how you feel today, plus a 10-second finger-tap test. Answer honestly. The results are for tracking changes, not diagnosis.",
       actions: [{ label: "Open Movement Screening", to: "/screening" }],
-    };
-  }
-  if (has("routine", "daily", "today", "streak", "reminder", "exercise", "schedule", "dashboard", "plan", "workout")) {
-    return {
+    },
+  },
+  {
+    words: ["exercise", "therapy", "workout", "movement", "routine to do", "what do i do"],
+    reply: {
+      text: "Targeted Movement Therapy has guided seated exercises. Move at a comfortable pace, and stop if anything hurts. Your plan on the Dashboard lists today's tasks.",
+      actions: [{ label: "Open Targeted Movement Therapy", to: "/therapy" }, { label: "Go to Daily Dashboard", to: "/dashboard" }],
+    },
+  },
+  {
+    words: ["community", "friend", "leaderboard", "group", "circle", "other people"],
+    reply: {
+      text: "The Community page has a leaderboard and community circles for people living with Parkinson's. You can see streaks and stars, and join in when you're ready.",
+      actions: [{ label: "Open Community", to: "/community" }],
+    },
+  },
+  {
+    words: ["privacy", "private", "data", "saved", "save", "security", "safe"],
+    reply: {
+      text: "Your stars, skins and streak are saved in this browser only. They don't sync to other devices. Movement tracking runs in your browser, and nothing is sent anywhere by this chat.",
+    },
+  },
+  {
+    words: ["device", "phone", "laptop", "sync", "another computer"],
+    reply: {
+      text: "Your stars and skins are saved per browser. If you switch phones or computers, your progress starts again on that device.",
+    },
+  },
+  {
+    words: ["reset", "delete", "start over", "clear my"],
+    reply: {
+      text: "To clear your progress, clear this site's data in your browser settings. That removes your stars, skins and streak. It can't be undone.",
+    },
+  },
+  {
+    words: ["text too small", "bigger", "larger", "font", "zoom", "hard to read", "eyes"],
+    reply: {
+      text: "Use your browser's zoom (Ctrl or Cmd and +) to make everything larger. The pages are also built with bigger text and high-contrast colours.",
+    },
+  },
+  {
+    words: ["hello", "hi ", "hey ", "thank"],
+    reply: {
+      text: "Hello, and thank you for checking in. Ask me where to go, what your plan is, or how stars and skins work.",
+    },
+  },
+  {
+    words: ["daily", "today", "streak", "reminder", "schedule", "dashboard", "plan", "routine"],
+    reply: {
       text: "Your Daily Dashboard shows today's routine, your streak, and reminders. Start there each morning.",
       actions: [{ label: "Go to Daily Dashboard", to: "/dashboard" }],
-    };
-  }
-  if (has("help", "where", "navigate", "menu", "what can", "how do", "guide", "lost")) {
-    return { text: "I can point you to any part of VitaMove. Here's the quick map:", actions: MENU_ACTIONS };
-  }
-  return {
-    text: "I'm not sure about that one. Try asking about your daily routine, a check-in, rewards, or getting started. Or tap a section below:",
-    actions: MENU_ACTIONS,
-  };
+    },
+  },
+  {
+    words: ["help", "where", "navigate", "menu", "what can", "how do", "guide", "lost"],
+    reply: { text: "I can point you to any part of VitaMove. Here's the quick map:", actions: MENU_ACTIONS },
+  },
+];
+
+const FALLBACK: Omit<Msg, "from"> = {
+  text: "I'm not sure about that one. Try asking about your daily routine, a check-in, rewards, exercises, or getting started. For anything medical, please ask your doctor. Or tap a section below:",
+  actions: MENU_ACTIONS,
+};
+
+function getAdvice(raw: string): Omit<Msg, "from"> {
+  const q = raw.toLowerCase();
+  const rule = RULES.find((r) => r.words.some((w) => q.includes(w)));
+  return rule ? rule.reply : FALLBACK;
 }
 
 export function ParkerChat() {
@@ -170,7 +261,9 @@ export function ParkerChat() {
                   <div
                     className={`px-3 py-2 rounded-full text-sm leading-snug ${
                       m.from === "parker"
-                        ? "bg-card border border-border text-foreground rounded-bl-sm"
+                        ? m.urgent
+                          ? "bg-card border-2 border-destructive text-foreground rounded-bl-sm font-medium"
+                          : "bg-card border border-border text-foreground rounded-bl-sm"
                         : "bg-navy text-navy-foreground rounded-br-sm"
                     }`}
                   >

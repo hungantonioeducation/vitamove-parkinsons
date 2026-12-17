@@ -55,28 +55,28 @@
   --card-foreground: #14213d;
   --popover: #ffffff;
   --popover-foreground: #14213d;
-  --primary: #004aad;
+  --primary: #306298;
   --primary-foreground: #ffffff;
   --secondary: #f1f6fb;
-  --secondary-foreground: #004aad;
+  --secondary-foreground: #254f7c;
   --muted: #f1f6fb;
   --muted-foreground: #5b6878;
-  --accent: #004aad;
+  --accent: #306298;
   --accent-foreground: #ffffff;
   --destructive: #cd0100;
   --destructive-foreground: #ffffff;
   --border: #dfe7f0;
   --input: #cfdbe8;
-  --ring: #004aad;
+  --ring: #306298;
 
-  --navy: #00367d;
+  --navy: #254f7c;
   --navy-foreground: #ffffff;
-  --amber: #004aad;
+  --amber: #306298;
   --amber-foreground: #ffffff;
-  --leaf: #0097b2;
+  --leaf: #3b8c8a;
   --flame: #cd0100;
-  --star: #f5b400;
-  --teal: #0097b2;
+  --star: #e7a92b;
+  --teal: #3b8c8a;
   --logo-green: #8dc63f;
 }
 

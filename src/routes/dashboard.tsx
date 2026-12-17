@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import {
   Activity,
   Brain,
@@ -11,7 +10,8 @@ import {
   Zap,
 } from "lucide-react";
 import { AvatarFigure } from "@/components/AvatarFigure";
-import { useWellness, wellnessStore } from "@/lib/wellness-store";
+import { todayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
+import { useT, type Key } from "@/lib/i18n";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -33,32 +33,36 @@ type Task = {
 };
 
 const TASKS: Task[] = [
-  { id: "log", title: "Daily Symptom Log", desc: "2-minute mood + body check-in.", icon: ClipboardList, tag: "Low Energy" },
-  { id: "movement", title: "Targeted Movement Therapy", desc: "12-min seated mobility focused on hands & posture.", icon: Activity, tag: "Stiff Joints" },
-  { id: "meds", title: "Medication Checklist", desc: "Confirm today's doses & timing.", icon: Pill, tag: "Tremors" },
-  { id: "arcade", title: "Cognitive Arcade Game", desc: "5-min focus & reaction training.", icon: Brain, tag: "Low Energy" },
+  { id: "log", title: "dash.log", desc: "dash.logDesc", icon: ClipboardList, tag: "Low Energy" },
+  { id: "movement", title: "dash.movement", desc: "dash.movementDesc", icon: Activity, tag: "Stiff Joints" },
+  { id: "meds", title: "dash.meds", desc: "dash.medsDesc", icon: Pill, tag: "Tremors" },
+  { id: "arcade", title: "dash.arcade", desc: "dash.arcadeDesc", icon: Brain, tag: "Low Energy" },
 ];
 
-const TRIAGE: { id: string; label: string; icon: typeof HeartPulse; recommends: TaskId }[] = [
-  { id: "Stiff Joints", label: "Stiff Joints", icon: HeartPulse, recommends: "movement" },
-  { id: "Tremors", label: "Tremors", icon: Sparkles, recommends: "meds" },
-  { id: "Low Energy", label: "Low Energy", icon: Zap, recommends: "log" },
+const TRIAGE: { id: string; label: Key; icon: typeof HeartPulse; recommends: TaskId }[] = [
+  { id: "Stiff Joints", label: "dash.stiff", icon: HeartPulse, recommends: "movement" },
+  { id: "Tremors", label: "dash.tremors", icon: Sparkles, recommends: "meds" },
+  { id: "Low Energy", label: "dash.lowEnergy", icon: Zap, recommends: "log" },
 ];
 
 function Dashboard() {
-  const { equippedSkin, focus } = useWellness();
-  const [done, setDone] = useState<Record<TaskId, boolean>>({
-    log: false, movement: false, meds: false, arcade: false,
-  });
+  const { equippedSkin, focus, tasksDone } = useWellness();
+  const t = useT();
+  const today = todayKey();
+  const todays = tasksDone[today] ?? [];
+  const done = (id: TaskId) => todays.includes(id);
 
   const toggleTask = (id: TaskId) => {
-    setDone((prev) => ({ ...prev, [id]: !prev[id] }));
+    wellnessStore.setTaskDone(today, id, !done(id));
   };
 
-  const doneCount = TASKS.filter((t) => done[t.id]).length;
+  const doneCount = TASKS.filter((task) => done(task.id)).length;
+  const streak = wellnessStore.streak();
+  const activeToday = wellnessStore.get().activeDays.includes(today);
+  const restCovered = wellnessStore.get().restDays.includes(today);
+  const showStreakCard = !activeToday && !restCovered && streak > 0;
 
-  const recommendedId =
-    focus ? TRIAGE.find((t) => t.id === focus)?.recommends ?? null : null;
+  const recommendedId = focus ? TRIAGE.find((x) => x.id === focus)?.recommends ?? null : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
@@ -68,35 +72,50 @@ function Dashboard() {
           <AvatarFigure skin={equippedSkin} size={230} />
         </div>
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold text-teal">Good morning</p>
-          <h1 className="mt-1 text-3xl sm:text-4xl font-bold">Welcome back to your plan</h1>
-          <p className="mt-2 text-base sm:text-lg text-muted-foreground">
-            Parker is right here with you. Let's take today gently — one step at a time.
-          </p>
+          <p className="text-sm font-semibold text-teal">{t("dash.morning")}</p>
+          <h1 className="mt-1 text-3xl sm:text-4xl font-bold">{t("dash.welcome")}</h1>
+          <p className="mt-2 text-base sm:text-lg text-muted-foreground">{t("dash.welcomeBody")}</p>
         </div>
       </section>
 
+      {/* Streak protection */}
+      {showStreakCard && (
+        <section className="mt-6 rounded-lg bg-card border-2 border-amber/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <div>
+            <h2 className="text-xl font-bold text-navy">{t("dash.restTitle")}</h2>
+            <p className="mt-1 text-base text-muted-foreground">{t("dash.restBody", { n: streak })}</p>
+          </div>
+          {wellnessStore.restAvailable() ? (
+            <button
+              type="button"
+              onClick={() => wellnessStore.useRestDay(today)}
+              className="shrink-0 rounded-full bg-amber px-6 py-3 text-base font-semibold text-amber-foreground hover:bg-amber/90 transition"
+            >
+              {t("dash.restButton")}
+            </button>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t("dash.restUsed")}</p>
+          )}
+        </section>
+      )}
+
       {/* Triage hub */}
       <section className="mt-8 rounded-lg bg-card border border-border p-6">
-        <h2 className="text-2xl font-bold text-navy">What hurts most today?</h2>
-        <p className="mt-1 text-base text-muted-foreground">
-          Tap to highlight the most helpful task in your plan.
-        </p>
+        <h2 className="text-2xl font-bold text-navy">{t("dash.hurts")}</h2>
+        <p className="mt-1 text-base text-muted-foreground">{t("dash.hurtsBody")}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          {TRIAGE.map((t) => {
-            const active = focus === t.id;
+          {TRIAGE.map((x) => {
+            const active = focus === x.id;
             return (
               <button
-                key={t.id}
-                onClick={() => wellnessStore.setFocus(active ? null : t.id)}
+                key={x.id}
+                onClick={() => wellnessStore.setFocus(active ? null : x.id)}
                 aria-pressed={active}
                 className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-base font-semibold border-2 transition ${
-                  active
-                    ? "bg-navy text-navy-foreground border-navy "
-                    : "bg-card text-navy border-border hover:border-navy"
+                  active ? "bg-navy text-navy-foreground border-navy" : "bg-card text-navy border-border hover:border-navy"
                 }`}
               >
-                <t.icon className="h-5 w-5" /> {t.label}
+                <x.icon className="h-5 w-5" /> {t(x.label)}
               </button>
             );
           })}
@@ -106,14 +125,14 @@ function Dashboard() {
       {/* Today's Plan — checklist */}
       <section className="mt-8 rounded-lg bg-card border border-border">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-navy">Today's Plan</h2>
+          <h2 className="text-2xl font-bold text-navy">{t("dash.plan")}</h2>
           <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-navy" aria-live="polite">
-            {doneCount} of {TASKS.length} done
+            {t("dash.done", { n: doneCount })}
           </span>
         </div>
         <div className="px-2 py-1 sm:px-4" role="list">
           {TASKS.map((task) => {
-            const isDone = done[task.id];
+            const isDone = done(task.id);
             const highlighted = recommendedId === task.id;
             const isMovement = task.id === "movement";
             const rowClass = `flex items-center gap-4 rounded-full px-3 py-4 sm:px-4 transition ${
@@ -133,7 +152,7 @@ function Dashboard() {
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className={`text-lg font-bold ${isDone ? "text-navy/60 line-through" : "text-navy"}`}>
-                    {task.title}
+                    {t(task.title as Key)}
                   </span>
                   {highlighted && (
                     <span className="rounded-full bg-amber px-2 py-0.5 text-xs font-bold text-amber-foreground">
@@ -141,20 +160,13 @@ function Dashboard() {
                     </span>
                   )}
                   {isMovement && (
-                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">
-                      Live AI Hub →
-                    </span>
+                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">Live AI Hub →</span>
                   )}
                 </span>
-                <span className="mt-0.5 block text-base text-muted-foreground">{task.desc}</span>
+                <span className="mt-0.5 block text-base text-muted-foreground">{t(task.desc as Key)}</span>
               </span>
             );
-            const icon = (
-              <task.icon
-                className={`h-6 w-6 shrink-0 ${isDone ? "text-leaf" : "text-navy/70"}`}
-                aria-hidden
-              />
-            );
+            const icon = <task.icon className={`h-6 w-6 shrink-0 ${isDone ? "text-leaf" : "text-navy/70"}`} aria-hidden />;
             return (
               <div key={task.id} role="listitem" className="border-b border-border last:border-b-0">
                 {isMovement ? (
@@ -181,6 +193,12 @@ function Dashboard() {
           })}
         </div>
       </section>
+
+      <p className="mt-8 text-center">
+        <Link to="/caregiver" className="text-base font-semibold text-navy underline underline-offset-4">
+          {t("dash.caregiver")}
+        </Link>
+      </p>
     </div>
   );
 }

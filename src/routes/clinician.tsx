@@ -1,6 +1,49 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, Download, FileText, HeartPulse, BarChart3, Target } from "lucide-react";
 import { useTr } from "@/lib/i18n";
+import { dayKey, wellnessStore } from "@/lib/wellness-store";
+
+/* Export: a CSV the clinician can open in Excel or upload. Real data from this browser is marked; sample data is marked demo. */
+function csvCell(v: string | number): string {
+  const s = String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function exportReport() {
+  const w = wellnessStore.get();
+  const rows: (string | number)[][] = [];
+  rows.push(["VitaMove clinical report"]);
+  rows.push(["Generated", new Date().toISOString()]);
+  rows.push(["Note", "Sections marked (browser data) come from this device only. Sections marked (demo) are sample values, not patient records."]);
+  rows.push([]);
+  rows.push(["Current streak, days (browser data)", wellnessStore.streak()]);
+  rows.push(["Wellness stars (browser data)", w.stars]);
+  rows.push([]);
+  rows.push(["Date", "Tasks completed (of 4)", "Active day", "Tasks completed (browser data)"]);
+  for (let i = 13; i >= 0; i--) {
+    const day = dayKey(-i);
+    const tasks = w.tasksDone[day] ?? [];
+    rows.push([day, tasks.length, w.activeDays.includes(day) ? "yes" : "no", tasks.join("; ")]);
+  }
+  rows.push([]);
+  rows.push(["Daily plan completion, last 7 days (demo)", COMPLETED_PER_DAY.map((n) => `${n}/4`).join(" ")]);
+  rows.push([]);
+  rows.push(["Exercise (demo)", "Measure", "Target degrees", "Average degrees"]);
+  for (const e of EXERCISE_TARGETS) rows.push([e.name, e.measure, e.target, e.average]);
+  rows.push([]);
+  rows.push(["What hurts most today (demo, last 14 days)", "Days", "Note"]);
+  for (const s of SYMPTOM_FOCUS) rows.push([s.label, s.count, s.note]);
+
+  const csv = rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `vitamove-clinical-report-${dayKey(0)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 
 export const Route = createFileRoute("/clinician")({
   head: () => ({
@@ -136,7 +179,7 @@ function ClinicianPage() {
               <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2.5 py-0.5 text-sm font-semibold">{tr("Treatment Window Optimization Active")}</span>
             </p>
           </div>
-          <button className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
+          <button onClick={exportReport} className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
             <Download className="h-5 w-5" /> {tr("Export Clinical Report to Secure EMR")}
           </button>
         </div>

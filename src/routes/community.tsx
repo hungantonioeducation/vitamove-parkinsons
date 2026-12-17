@@ -16,18 +16,18 @@ export const Route = createFileRoute("/community")({
 
 type Member = { username: string; streak: number; stars: number; skin: SkinId };
 const LEADERBOARD: Member[] = [
-  { username: "Arthur_Stride7", streak: 21, stars: 285, skin: "leopard" },
-  { username: "Elena_BIGMove", streak: 18, stars: 260, skin: "seasonal" },
+  { username: "Arthur_Stride7", streak: 21, stars: 285, skin: "swaggy" },
+  { username: "Elena_BIGMove", streak: 18, stars: 260, skin: "santa" },
   { username: "Mateo_SteadyHand", streak: 14, stars: 210, skin: "default" },
-  { username: "Priya_DanceDaily", streak: 11, stars: 175, skin: "leopard" },
+  { username: "Priya_DanceDaily", streak: 11, stars: 175, skin: "chinese" },
 ];
 
 type Post = { id: number; author: string; skin: SkinId; text: string; time: string; isNew?: boolean };
 const SEED_POSTS: Post[] = [
-  { id: 1, author: "Elena_BIGMove", skin: "seasonal", text: "The LSVT BIG reaching exercise really helped open up my posture this morning!", time: "2h ago" },
-  { id: 2, author: "Arthur_Stride7", skin: "leopard", text: "Hit a 21-day streak today. Small steps, big smiles. Thank you all for the encouragement 🌟", time: "4h ago" },
+  { id: 1, author: "Elena_BIGMove", skin: "santa", text: "The LSVT BIG reaching exercise really helped open up my posture this morning!", time: "2h ago" },
+  { id: 2, author: "Arthur_Stride7", skin: "swaggy", text: "Hit a 21-day streak today. Small steps, big smiles. Thank you all for the encouragement 🌟", time: "4h ago" },
   { id: 3, author: "Mateo_SteadyHand", skin: "default", text: "Finger-tapping variance dropped to 62ms this week. Progress feels real.", time: "Yesterday" },
-  { id: 4, author: "Priya_DanceDaily", skin: "leopard", text: "Fluid Rhythm Step + morning coffee = the best start. Who's dancing with me tomorrow?", time: "Yesterday" },
+  { id: 4, author: "Priya_DanceDaily", skin: "chinese", text: "Fluid Rhythm Step + morning coffee = the best start. Who's dancing with me tomorrow?", time: "Yesterday" },
 ];
 
 function CommunityPage() {

@@ -222,12 +222,11 @@ function TherapyHub() {
 
   const finishSession = () => {
     wellnessStore.addStars(40);
-    wellnessStore.unlock(["leopard", "seasonal"]);
-    emit("celebrate", "🎉 Milestone Reached! +40 Stars Earned. NEW AVATAR SKIN UNLOCKED!");
+    emit("celebrate", "🎉 Milestone Reached! +40 Stars Earned!");
     setTimeout(() => {
       emit(
         "openParker",
-        "Sensational work on today's movement session! You just earned 40 stars and unlocked a new skin in the Wellness Store! Go check it out! 🌟"
+        "Sensational work on today's movement session! You just earned 40 stars. Spend them on new skins in the Wellness Store! 🌟"
       );
     }, 900);
   };

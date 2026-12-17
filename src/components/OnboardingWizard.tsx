@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Check, Lock, Sparkles, Star } from "lucide-react";
+import { useWellness } from "@/lib/wellness-store";
 
 const CHALLENGES = ["Tremors", "Stiffness", "Balance"] as const;
 const PREFERENCES = [
@@ -14,11 +15,14 @@ const AVATARS = [
   { id: "sun", label: "Sun", color: "bg-amber" },
 ];
 const SKINS = [
-  { id: "leopard", label: "Leopard Skin", emoji: "🐆" },
-  { id: "seasonal", label: "Seasonal Outfit", emoji: "🍂" },
+  { id: "parker", label: "Parker Cap", cost: 100, emoji: "🧢" },
+  { id: "santa", label: "Santa Parker", cost: 200, emoji: "🎅" },
+  { id: "chinese", label: "Chinese Parker", cost: 300, emoji: "🧧" },
+  { id: "swaggy", label: "Swaggy Parker", cost: 400, emoji: "😎" },
 ];
 
 export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const { stars } = useWellness();
   const [step, setStep] = useState(0);
   const [challenges, setChallenges] = useState<string[]>([]);
   const [pref, setPref] = useState<string | null>(null);
@@ -131,11 +135,13 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                 <p className="text-base font-bold text-navy">Premium Skins</p>
                 <div className="flex items-center gap-1 text-sm font-semibold text-navy">
                   <Star className="h-4 w-4 fill-amber text-amber" />
-                  120 / 160
+                  {stars}
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-3">
-                Earn 40 more stars to unlock the first tier.
+                {stars >= SKINS[0].cost
+                  ? "You have enough stars to unlock the first tier in the Wellness Store!"
+                  : `Earn ${SKINS[0].cost - stars} more stars to unlock the first tier.`}
               </p>
               <div className="grid grid-cols-2 gap-3">
                 {SKINS.map((s) => (
@@ -145,7 +151,7 @@ export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpen
                     </div>
                     <div className="text-3xl">{s.emoji}</div>
                     <div className="mt-1 text-base font-semibold text-navy">{s.label}</div>
-                    <div className="text-sm text-muted-foreground">Locked</div>
+                    <div className="text-sm text-muted-foreground">{s.cost} stars</div>
                   </div>
                 ))}
               </div>

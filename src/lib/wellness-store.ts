@@ -1,31 +1,62 @@
 import { useSyncExternalStore } from "react";
 
-export type SkinId =
-  | "default"
-  | "leopard"
-  | "seasonal"
-  | "parker"
-  | "santa"
-  | "chinese"
-  | "swaggy";
+export type SkinId = "default" | "parker" | "santa" | "chinese" | "swaggy";
+
+const ALL_SKINS: SkinId[] = ["default", "parker", "santa", "chinese", "swaggy"];
 
 type State = {
   stars: number;
   unlockedSkins: SkinId[];
   equippedSkin: SkinId;
-  focus: string | null; // dashboard triage focus
+  focus: string | null; // dashboard triage focus (not saved)
 };
 
-const listeners = new Set<() => void>();
-let state: State = {
+// Saved in this browser so stars and skins survive page reloads and new sessions.
+const STORAGE_KEY = "vitamove.wellness.v1";
+
+const DEFAULT_STATE: State = {
   stars: 120,
   unlockedSkins: ["default"],
   equippedSkin: "default",
   focus: null,
 };
 
+function loadState(): State {
+  if (typeof window === "undefined") return DEFAULT_STATE;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_STATE;
+    const saved = JSON.parse(raw) as Partial<State>;
+    const stars = typeof saved.stars === "number" && Number.isFinite(saved.stars) ? Math.max(0, saved.stars) : DEFAULT_STATE.stars;
+    const unlockedSkins = Array.isArray(saved.unlockedSkins)
+      ? (saved.unlockedSkins.filter((k) => ALL_SKINS.includes(k as SkinId)) as SkinId[])
+      : [];
+    const unlocked = Array.from(new Set<SkinId>(["default", ...unlockedSkins]));
+    const equipped = unlocked.includes(saved.equippedSkin as SkinId) ? (saved.equippedSkin as SkinId) : "default";
+    return { stars, unlockedSkins: unlocked, equippedSkin: equipped, focus: null };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+function saveState(s: State) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ stars: s.stars, unlockedSkins: s.unlockedSkins, equippedSkin: s.equippedSkin }),
+    );
+  } catch {
+    // Storage full or blocked (e.g. private mode): keep working in memory.
+  }
+}
+
+const listeners = new Set<() => void>();
+let state: State = loadState();
+
 function set(updater: (s: State) => State) {
   state = updater(state);
+  saveState(state);
   listeners.forEach((l) => l());
 }
 
@@ -36,11 +67,23 @@ export const wellnessStore = {
     return () => listeners.delete(l);
   },
   addStars: (n: number) => set((s) => ({ ...s, stars: s.stars + n })),
+  /** Free unlock (used for milestones). */
   unlock: (skins: SkinId[]) =>
     set((s) => ({
       ...s,
       unlockedSkins: Array.from(new Set([...s.unlockedSkins, ...skins])),
     })),
+  /** Spend stars to unlock a skin. Returns false if it is already owned or too expensive. */
+  buy: (skin: SkinId, cost: number): boolean => {
+    const s = state;
+    if (s.unlockedSkins.includes(skin) || s.stars < cost) return false;
+    set((cur) => ({
+      ...cur,
+      stars: cur.stars - cost,
+      unlockedSkins: Array.from(new Set([...cur.unlockedSkins, skin])),
+    }));
+    return true;
+  },
   equip: (skin: SkinId) => set((s) => ({ ...s, equippedSkin: skin })),
   setFocus: (focus: string | null) => set((s) => ({ ...s, focus })),
 };

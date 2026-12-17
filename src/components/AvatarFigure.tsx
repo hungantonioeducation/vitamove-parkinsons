@@ -23,8 +23,6 @@ export function AvatarFigure({
   size?: number;
   showHalo?: boolean;
 }) {
-  const patternId = `pat-${skin}`;
-
   const image = IMAGE_SKINS[skin];
   if (image) {
     return (
@@ -38,9 +36,7 @@ export function AvatarFigure({
     );
   }
 
-  let bodyFill = "url(#bodyGradient)";
-  if (skin === "leopard") bodyFill = `url(#${patternId})`;
-  if (skin === "seasonal") bodyFill = `url(#${patternId})`;
+  const bodyFill = "url(#bodyGradient)";
 
   return (
     <svg
@@ -64,29 +60,6 @@ export function AvatarFigure({
           <stop offset="100%" stopColor="#F5B400" />
         </radialGradient>
 
-        {/* Leopard pattern */}
-        <pattern id="pat-leopard" patternUnits="userSpaceOnUse" width="22" height="22">
-          <rect width="22" height="22" fill="#E8A24A" />
-          <g fill="#4A2A12">
-            <circle cx="5" cy="5" r="2.3" />
-            <circle cx="15" cy="9" r="2.6" />
-            <circle cx="9" cy="16" r="2.1" />
-            <circle cx="18" cy="18" r="1.8" />
-          </g>
-          <g fill="#7A4318" opacity="0.7">
-            <circle cx="5" cy="5" r="3.4" />
-            <circle cx="15" cy="9" r="3.6" />
-            <circle cx="9" cy="16" r="3.2" />
-          </g>
-        </pattern>
-
-        {/* Seasonal autumn pattern */}
-        <pattern id="pat-seasonal" patternUnits="userSpaceOnUse" width="24" height="24">
-          <rect width="24" height="24" fill="#C24A1E" />
-          <path d="M4 12 Q8 4 12 12 Q8 20 4 12 Z" fill="#F5B400" />
-          <path d="M14 18 Q18 10 22 18 Q18 24 14 18 Z" fill="#7B2D0E" />
-          <circle cx="20" cy="5" r="1.8" fill="#FFE27A" />
-        </pattern>
       </defs>
 
       {/* Crescent spine support */}

@@ -2,9 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { Flame, Star } from "lucide-react";
 import logo from "@/assets/vitamove-logo.png";
 import { useWellness } from "@/lib/wellness-store";
+import { AvatarFigure } from "@/components/AvatarFigure";
 
 export function SiteHeader() {
-  const { stars } = useWellness();
+  const { stars, equippedSkin } = useWellness();
   return (
     <header className="sticky top-0 z-50 flex flex-col">
       <div className="bg-navy text-navy-foreground text-center px-4 py-2 text-[0.95rem] font-medium">
@@ -52,6 +53,13 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3" aria-label="Your wellness tracking">
+            <Link
+              to="/rewards"
+              className="hidden sm:flex items-center rounded-full bg-card border-2 border-navy p-1 hover:scale-105 transition"
+              aria-label="Your companion: change skins in Rewards"
+            >
+              <AvatarFigure skin={equippedSkin} size={48} showHalo={false} />
+            </Link>
             <div
               className="flex items-center gap-2 rounded-full bg-secondary px-3 sm:px-4 py-2 border border-border"
               aria-label="7 day streak"

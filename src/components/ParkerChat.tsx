@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { AvatarFigure } from "@/components/AvatarFigure";
-import { on } from "@/lib/wellness-store";
+import { on, useWellness } from "@/lib/wellness-store";
 
 type Msg = { from: "parker" | "user"; text: string };
 
@@ -21,6 +21,7 @@ const PRESETS: { q: string; a: string }[] = [
 ];
 
 export function ParkerChat() {
+  const { equippedSkin } = useWellness();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
     { from: "parker", text: "hi I'm Parker 👋 Ask me anything about VitaMove." },
@@ -55,7 +56,7 @@ export function ParkerChat() {
         aria-label={open ? "Close Parker chat" : "Open Parker chat"}
         className="fixed bottom-5 right-5 z-[90] h-16 w-16 rounded-full bg-card border-2 border-navy shadow-xl flex items-center justify-center hover:scale-105 transition"
       >
-        <AvatarFigure size={48} showHalo={false} />
+        <AvatarFigure skin={equippedSkin} size={48} showHalo={false} />
         <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-leaf border-2 border-card" />
       </button>
 
@@ -67,7 +68,7 @@ export function ParkerChat() {
         >
           <div className="bg-navy text-navy-foreground px-4 py-3 flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-card flex items-center justify-center">
-              <AvatarFigure size={34} showHalo={false} />
+              <AvatarFigure skin={equippedSkin} size={34} showHalo={false} />
             </div>
             <div className="flex-1">
               <div className="text-base font-bold">Parker</div>

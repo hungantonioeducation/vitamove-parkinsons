@@ -113,7 +113,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
             <span className="text-2xl font-bold text-navy w-8 text-center tabular-nums">#{i + 1}</span>
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-14 w-14 rounded-full bg-secondary border-2 border-navy flex items-center justify-center overflow-hidden shrink-0">
-                <AvatarFigure size={52} skin={m.skin} showHalo={false} />
+                <AvatarFigure size={64} skin={m.skin} showHalo={false} />
               </div>
               <div className="min-w-0">
                 <div className="font-bold text-navy truncate">{m.username}</div>
@@ -159,7 +159,10 @@ function Circles() {
   return (
     <section className="space-y-4">
       <form onSubmit={submit} className="rounded-2xl border-2 border-navy bg-card p-4 space-y-3">
-        <label htmlFor="post" className="font-bold text-navy">Share with your circle</label>
+        <div className="flex items-center gap-3">
+          <AvatarFigure skin={equippedSkin} size={64} showHalo={false} />
+          <label htmlFor="post" className="font-bold text-navy">Share with your circle</label>
+        </div>
         <textarea
           id="post"
           value={draft}
@@ -186,7 +189,7 @@ function Circles() {
             className={`rounded-2xl border border-border bg-card p-4 flex gap-4 ${p.isNew ? "animate-scale-in border-leaf" : ""}`}
           >
             <div className="h-14 w-14 rounded-full bg-secondary border-2 border-navy flex items-center justify-center overflow-hidden shrink-0">
-              <AvatarFigure size={52} skin={p.skin} showHalo={false} />
+              <AvatarFigure size={64} skin={p.skin} showHalo={false} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2">

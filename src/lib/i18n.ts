@@ -11,9 +11,9 @@ const EN = {
   "nav.community": "Community",
   "nav.hub": "Movement Hub",
   "header.disclaimer": "Disclaimer: VitaMove is a supportive wellness tool. It does not replace professional medical care.",
-  "header.streak": "day streak",
+  "header.streak": "Day Streak",
   "header.streakShort": "day",
-  "header.stars": "wellness stars",
+  "header.stars": "Wellness Stars",
   "header.settings": "Display and language",
 
   "home.title": "Daily movement support for life with Parkinson's.",

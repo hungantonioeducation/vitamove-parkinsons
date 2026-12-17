@@ -288,4 +288,5 @@ export const ZH: Record<string, string> = {
   "Recommended": "推薦",
   "Live AI Hub →": "即時 AI 中心 →",
   "Low Energy": "精力不足",
+  "Export report as PDF": "匯出報告為 PDF",
 };

@@ -13,7 +13,7 @@ export function SiteHeader() {
         professional medical care.
       </div>
       <div className="bg-card border-b border-border shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-6 py-3">
           <Link to="/" className="flex items-center gap-3 group" aria-label="VitaMove Parkinson's home">
             <img
               src={logo}
@@ -22,35 +22,6 @@ export function SiteHeader() {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 text-base font-semibold" aria-label="Primary">
-            {[
-              { to: "/", label: "Home" },
-              { to: "/dashboard", label: "Dashboard" },
-              { to: "/screening", label: "Screening" },
-              { to: "/rewards", label: "Rewards" },
-              { to: "/clinician", label: "Clinician View" },
-              { to: "/community", label: "Community" },
-              { to: "/therapy", label: "Movement Hub", highlight: true },
-            ].map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
-                className={
-                  item.highlight
-                    ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold shadow-sm hover:bg-amber/90 transition"
-                    : "px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
-                }
-                activeProps={{
-                  className: item.highlight
-                    ? "px-4 py-2 rounded-lg bg-navy text-navy-foreground font-bold"
-                    : "px-4 py-2 rounded-lg bg-navy text-navy-foreground",
-                }}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
 
           <div className="flex items-center gap-2 sm:gap-3" aria-label="Your wellness tracking">
             <Link
@@ -81,6 +52,36 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
+        {/* Main nav gets its own row so it never pushes the streak and stars off screen. */}
+                <nav className="hidden md:flex flex-wrap justify-center items-center gap-1 text-base font-semibold border-t border-border px-4 py-2" aria-label="Primary">
+          {[
+            { to: "/", label: "Home" },
+            { to: "/dashboard", label: "Dashboard" },
+            { to: "/screening", label: "Screening" },
+            { to: "/rewards", label: "Rewards" },
+            { to: "/clinician", label: "Clinician View" },
+            { to: "/community", label: "Community" },
+            { to: "/therapy", label: "Movement Hub", highlight: true },
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              className={
+                item.highlight
+                  ? "px-4 py-2 rounded-lg bg-amber text-amber-foreground font-bold shadow-sm hover:bg-amber/90 transition"
+                  : "px-4 py-2 rounded-lg text-navy hover:bg-secondary transition"
+              }
+              activeProps={{
+                className: item.highlight
+                  ? "px-4 py-2 rounded-lg bg-navy text-navy-foreground font-bold"
+                  : "px-4 py-2 rounded-lg bg-navy text-navy-foreground",
+              }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
         {/* Phones: the main nav is hidden, so show the Movement Hub link here. */}
         <div className="md:hidden border-t border-border px-4 py-2">
           <Link

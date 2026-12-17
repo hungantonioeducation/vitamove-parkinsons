@@ -31,7 +31,7 @@ export function AvatarFigure({
         width={size}
         height={size}
         alt={`Parker companion — ${image.label}`}
-        style={{ objectFit: "contain" }}
+        style={{ objectFit: "contain", maxWidth: "100%", height: "auto", aspectRatio: "1 / 1" }}
       />
     );
   }
@@ -42,6 +42,7 @@ export function AvatarFigure({
     <svg
       width={size}
       height={size}
+      style={{ maxWidth: "100%", height: "auto" }}
       viewBox="0 0 200 200"
       role="img"
       aria-label={`Parker companion avatar — ${skin} skin`}

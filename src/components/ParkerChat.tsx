@@ -168,7 +168,7 @@ export function ParkerChat() {
               <div key={i} className={`flex ${m.from === "parker" ? "justify-start" : "justify-end"}`}>
                 <div className={`max-w-[88%] ${m.from === "parker" ? "w-full" : ""}`}>
                   <div
-                    className={`px-3 py-2 rounded-lg text-sm leading-snug ${
+                    className={`px-3 py-2 rounded-full text-sm leading-snug ${
                       m.from === "parker"
                         ? "bg-card border border-border text-foreground rounded-bl-sm"
                         : "bg-navy text-navy-foreground rounded-br-sm"
@@ -183,7 +183,7 @@ export function ParkerChat() {
                           key={a.label}
                           type="button"
                           onClick={() => runAction(a)}
-                          className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-semibold transition ${
+                          className={`flex items-center justify-between gap-2 rounded-full px-3 py-2 text-sm font-semibold transition ${
                             a.onboard
                               ? "bg-amber text-amber-foreground hover:bg-amber/90"
                               : "border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
@@ -238,7 +238,7 @@ export function ParkerChat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Parker anything…"
-                className="flex-1 min-w-0 rounded-md border-2 border-border bg-background px-3 py-2 text-sm focus:border-navy outline-none"
+                className="flex-1 min-w-0 rounded-full border-2 border-border bg-background px-3 py-2 text-sm focus:border-navy outline-none"
               />
               <button
                 type="submit"

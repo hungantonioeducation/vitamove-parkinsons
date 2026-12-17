@@ -390,7 +390,7 @@ function ScreeningHub() {
           <TabsList className="bg-secondary p-1.5 h-auto rounded-xl">
             <TabsTrigger
               value="tap"
-              className="text-base font-bold px-5 py-2.5 data-[state=active]:bg-navy data-[state=active]:text-navy-foreground rounded-lg"
+              className="text-base font-bold px-5 py-2.5 data-[state=active]:bg-navy data-[state=active]:text-navy-foreground rounded-full"
             >
               <Hand className="h-5 w-5 mr-2" /> Finger-Tapping
             </TabsTrigger>

@@ -55,7 +55,7 @@ function CommunityPage() {
           role="tab"
           aria-selected={tab === "leaderboard"}
           onClick={() => setTab("leaderboard")}
-          className={`px-5 py-2.5 rounded-lg font-bold text-base inline-flex items-center gap-2 transition ${tab === "leaderboard" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
+          className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "leaderboard" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
           <Trophy className="h-5 w-5" /> Daily Challenge Leaderboard
         </button>
@@ -63,7 +63,7 @@ function CommunityPage() {
           role="tab"
           aria-selected={tab === "circles"}
           onClick={() => setTab("circles")}
-          className={`px-5 py-2.5 rounded-lg font-bold text-base inline-flex items-center gap-2 transition ${tab === "circles" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
+          className={`px-5 py-2.5 rounded-full font-bold text-base inline-flex items-center gap-2 transition ${tab === "circles" ? "bg-navy text-navy-foreground" : "text-navy hover:bg-secondary"}`}
         >
           <Users className="h-5 w-5" /> Community Circles
         </button>
@@ -71,7 +71,7 @@ function CommunityPage() {
 
       {/* Banner */}
       {banner && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[80] max-w-xl w-[calc(100vw-2rem)] rounded-lg bg-amber text-amber-foreground border-2 border-navy px-5 py-4 flex items-center gap-3 animate-scale-in">
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[80] max-w-xl w-[calc(100vw-2rem)] rounded-full bg-amber text-amber-foreground border-2 border-navy px-5 py-4 flex items-center gap-3 animate-scale-in">
           <PartyPopper className="h-6 w-6 shrink-0" />
           <p className="text-base font-semibold">{banner}</p>
         </div>
@@ -133,7 +133,7 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
             <button
               onClick={() => encourage(m)}
               disabled={sent[m.username]}
-              className="rounded-xl bg-amber text-amber-foreground border-2 border-navy px-4 py-2.5 font-bold text-base hover:brightness-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
+              className="rounded-full bg-amber text-amber-foreground border-2 border-navy px-4 py-2.5 font-bold text-base hover:brightness-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {sent[m.username] ? "Sent ✓" : "Send Encouragement"}
             </button>
@@ -179,7 +179,7 @@ function Circles() {
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-navy text-navy-foreground px-5 py-2.5 font-bold hover:opacity-90 transition disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-2.5 font-bold hover:opacity-90 transition disabled:opacity-50"
           >
             <Send className="h-5 w-5" /> Post to Circle
           </button>

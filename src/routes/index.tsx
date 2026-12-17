@@ -50,7 +50,7 @@ function Index() {
             <Button
               size="lg"
               onClick={() => setOpen(true)}
-              className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-md"
+              className="bg-amber text-amber-foreground hover:bg-amber/90 text-lg font-semibold px-7 py-6 rounded-full"
             >
               Start onboarding
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -59,7 +59,7 @@ function Index() {
               asChild
               size="lg"
               variant="outline"
-              className="text-lg font-semibold px-7 py-6 rounded-md border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
+              className="text-lg font-semibold px-7 py-6 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-navy-foreground"
             >
               <Link to="/dashboard">Go to dashboard</Link>
             </Button>

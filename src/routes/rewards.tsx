@@ -38,8 +38,8 @@ function Rewards() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
         {/* Avatar Preview Panel */}
-        <div className="rounded-xl bg-navy text-navy-foreground p-6 flex flex-col items-center">
-          <div className="text-sm font-bold text-navy-foreground/85">Your Companion</div>
+        <div className="rounded-2xl bg-secondary text-navy border border-border p-6 flex flex-col items-center">
+          <div className="text-sm font-bold text-teal">Your Companion</div>
           <div className="mt-4 rounded-lg bg-card p-4">
             <AvatarFigure skin={equippedSkin} size={260} />
           </div>
@@ -49,7 +49,7 @@ function Rewards() {
               {stars} stars available
             </span>
           </div>
-          <p className="mt-3 text-sm text-navy-foreground/85 text-center">
+          <p className="mt-3 text-sm text-muted-foreground text-center">
             Currently equipped:{" "}
             <span className="font-bold">{SKINS.find((s) => s.id === equippedSkin)?.label}</span>
           </p>
@@ -59,7 +59,7 @@ function Rewards() {
         <div>
           <h2 className="text-2xl font-bold text-navy">Companion Skins</h2>
           {notice && (
-            <p className="mt-2 rounded-lg bg-leaf/10 px-4 py-2 font-semibold text-navy" role="status">
+            <p className="mt-2 rounded-full bg-leaf/10 px-4 py-2 font-semibold text-navy" role="status">
               {notice}
             </p>
           )}

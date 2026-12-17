@@ -1,48 +1,105 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, Download, FileText, HeartPulse, BarChart3, Target } from "lucide-react";
 import { useTr } from "@/lib/i18n";
-import { dayKey, wellnessStore } from "@/lib/wellness-store";
+import { dayKey, useWellness, wellnessStore } from "@/lib/wellness-store";
 
-/* Export: a CSV the clinician can open in Excel or upload. Real data from this browser is marked; sample data is marked demo. */
-function csvCell(v: string | number): string {
-  const s = String(v);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
+/* Printable report. Hidden on screen; the "Export as PDF" button opens the print dialog, where the browser saves it as a PDF. */
+function ClinicalReport() {
+  const w = useWellness();
+  // Set after load, so the server and browser render the same HTML.
+  const [generated, setGenerated] = useState("");
+  useEffect(() => setGenerated(new Date().toLocaleString()), []);
+  const streak = wellnessStore.streak();
+  const days = Array.from({ length: 14 }, (_, i) => dayKey(-(13 - i)));
+  const cell = { border: "1px solid #999", padding: "4px 6px", textAlign: "left" as const };
+  return (
+    <section id="clinical-report" className="print-only">
+      <h1>VitaMove clinical report</h1>
+      <p>Generated {generated}</p>
+      <p>
+        Sections marked (browser data) come from this device only. Sections marked (demo) are sample values, not patient records.
+      </p>
 
-function exportReport() {
-  const w = wellnessStore.get();
-  const rows: (string | number)[][] = [];
-  rows.push(["VitaMove clinical report"]);
-  rows.push(["Generated", new Date().toISOString()]);
-  rows.push(["Note", "Sections marked (browser data) come from this device only. Sections marked (demo) are sample values, not patient records."]);
-  rows.push([]);
-  rows.push(["Current streak, days (browser data)", wellnessStore.streak()]);
-  rows.push(["Wellness stars (browser data)", w.stars]);
-  rows.push([]);
-  rows.push(["Date", "Tasks completed (of 4)", "Active day", "Tasks completed (browser data)"]);
-  for (let i = 13; i >= 0; i--) {
-    const day = dayKey(-i);
-    const tasks = w.tasksDone[day] ?? [];
-    rows.push([day, tasks.length, w.activeDays.includes(day) ? "yes" : "no", tasks.join("; ")]);
-  }
-  rows.push([]);
-  rows.push(["Daily plan completion, last 7 days (demo)", COMPLETED_PER_DAY.map((n) => `${n}/4`).join(" ")]);
-  rows.push([]);
-  rows.push(["Exercise (demo)", "Measure", "Target degrees", "Average degrees"]);
-  for (const e of EXERCISE_TARGETS) rows.push([e.name, e.measure, e.target, e.average]);
-  rows.push([]);
-  rows.push(["What hurts most today (demo, last 14 days)", "Days", "Note"]);
-  for (const s of SYMPTOM_FOCUS) rows.push([s.label, s.count, s.note]);
+      <h2>Summary (browser data)</h2>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <tbody>
+          <tr><td style={cell}>Current streak (days)</td><td style={cell}>{streak}</td></tr>
+          <tr><td style={cell}>Wellness stars</td><td style={cell}>{w.stars}</td></tr>
+        </tbody>
+      </table>
 
-  const csv = rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
-  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `vitamove-clinical-report-${dayKey(0)}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+      <h2>Daily tasks, last 14 days (browser data)</h2>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <thead>
+          <tr>
+            <th style={cell}>Date</th>
+            <th style={cell}>Tasks completed (of 4)</th>
+            <th style={cell}>Active day</th>
+            <th style={cell}>Tasks</th>
+          </tr>
+        </thead>
+        <tbody>
+          {days.map((day) => {
+            const tasks = w.tasksDone[day] ?? [];
+            return (
+              <tr key={day}>
+                <td style={cell}>{day}</td>
+                <td style={cell}>{tasks.length}</td>
+                <td style={cell}>{w.activeDays.includes(day) ? "yes" : "no"}</td>
+                <td style={cell}>{tasks.join(", ") || "-"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <h2>Daily plan completion, last 7 days (demo)</h2>
+      <p>{COMPLETED_PER_DAY.map((n) => `${n}/4`).join(", ")}</p>
+
+      <h2>Exercise targets (demo)</h2>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <thead>
+          <tr>
+            <th style={cell}>Exercise</th>
+            <th style={cell}>Measure</th>
+            <th style={cell}>Target (degrees)</th>
+            <th style={cell}>Average (degrees)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {EXERCISE_TARGETS.map((e) => (
+            <tr key={e.name}>
+              <td style={cell}>{e.name}</td>
+              <td style={cell}>{e.measure}</td>
+              <td style={cell}>{e.target}</td>
+              <td style={cell}>{e.average}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>What hurts most today, last 14 days (demo)</h2>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <thead>
+          <tr>
+            <th style={cell}>Focus</th>
+            <th style={cell}>Days</th>
+            <th style={cell}>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SYMPTOM_FOCUS.map((s) => (
+            <tr key={s.label}>
+              <td style={cell}>{s.label}</td>
+              <td style={cell}>{s.count}</td>
+              <td style={cell}>{s.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
 }
 
 export const Route = createFileRoute("/clinician")({
@@ -166,6 +223,7 @@ function ClinicianPage() {
   const tr = useTr();
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
+      <ClinicalReport />
       {/* Patient summary */}
       <section className="rounded-lg border-2 border-navy bg-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -179,8 +237,8 @@ function ClinicianPage() {
               <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2.5 py-0.5 text-sm font-semibold">{tr("Treatment Window Optimization Active")}</span>
             </p>
           </div>
-          <button onClick={exportReport} className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
-            <Download className="h-5 w-5" /> {tr("Export Clinical Report to Secure EMR")}
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-navy text-navy-foreground px-5 py-3 font-bold hover:opacity-90 transition">
+            <Download className="h-5 w-5" /> {tr("Export report as PDF")}
           </button>
         </div>
       </section>

@@ -18,7 +18,7 @@ export function SiteHeader() {
             <img
               src={logo}
               alt="VitaMove Parkinson's"
-              className="h-14 w-auto max-w-none shrink-0 object-contain"
+              className="h-16 sm:h-20 w-auto max-w-none shrink-0 object-contain"
             />
           </Link>
 

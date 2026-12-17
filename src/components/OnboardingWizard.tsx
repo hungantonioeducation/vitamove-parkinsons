@@ -15,9 +15,9 @@ const AVATARS = [
   { id: "sun", label: "Sun", color: "bg-amber" },
 ];
 const SKINS = [
-  { id: "santa", label: "Santa Parker", cost: 100, emoji: "🎅" },
-  { id: "chinese", label: "Chinese Parker", cost: 200, emoji: "🧧" },
-  { id: "swaggy", label: "Swaggy Parker", cost: 300, emoji: "😎" },
+  { id: "santa", label: "Santa Parker", cost: 150, emoji: "🎅" },
+  { id: "chinese", label: "Chinese Parker", cost: 300, emoji: "🧧" },
+  { id: "swaggy", label: "Swaggy Parker", cost: 450, emoji: "😎" },
 ];
 
 export function OnboardingWizard({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {

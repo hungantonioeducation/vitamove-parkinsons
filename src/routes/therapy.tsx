@@ -182,7 +182,7 @@ function TherapyHub() {
           next = { angle: a, kind: "success", msg: ex.successMsg };
           if (now - lastRewardRef.current > 4000) {
             lastRewardRef.current = now;
-            wellnessStore.awardDaily("camera", 10, 30);
+            wellnessStore.awardDaily("camera", 10, 120);
           }
         } else if (a < ex.alertBelow) {
           next = { angle: a, kind: "alert", msg: ex.alertMsg(a) };

@@ -1,18 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import {
   AlertTriangle,
-  Phone,
   Activity,
   Hand,
   ClipboardCheck,
@@ -51,27 +43,6 @@ const QUESTIONS: Question[] = [
   { id: "voice", text: "Has your voice become softer, more monotone, or harder for others to hear?", flag: "yes" },
   { id: "constipation", text: "Have you experienced persistent constipation over the past months?", flag: "yes" },
   { id: "mood", text: "Have you been feeling unusually low, anxious, or unmotivated lately?", flag: "yes" },
-];
-
-const SPECIALISTS = [
-  {
-    name: "Dr. Eleanor Hayes, MD",
-    title: "Movement Disorders Neurologist",
-    affiliation: "Riverside Neurology Center",
-    phone: "+1 (415) 555-0142",
-  },
-  {
-    name: "Dr. Marcus Chen, DO, FAAN",
-    title: "Neurologist · Parkinson's Specialist",
-    affiliation: "Bay Area Movement Clinic",
-    phone: "+1 (415) 555-0188",
-  },
-  {
-    name: "Dr. Priya Anand, MD, PhD",
-    title: "Behavioral Neurology & Neuropsychiatry",
-    affiliation: "Lakeside Brain Health Institute",
-    phone: "+1 (510) 555-0173",
-  },
 ];
 
 function RiskScreener() {
@@ -139,7 +110,7 @@ function RiskScreener() {
           Retake screener
         </Button>
 
-        <HighRiskAlert open={highRisk} />
+        {highRisk && <NextStepsCard />}
       </div>
     );
   }
@@ -213,61 +184,26 @@ function RiskScreener() {
   );
 }
 
-function HighRiskAlert({ open }: { open: boolean }) {
+function NextStepsCard() {
   return (
-    <Dialog open={open}>
-      <DialogContent
-        className="max-w-2xl bg-card p-0 overflow-hidden [&>button]:hidden"
-        onPointerDownOutside={(e) => e.preventDefault()}
-        onEscapeKeyDown={(e) => e.preventDefault()}
-      >
-        <div className="bg-destructive text-destructive-foreground px-6 py-5">
-          <div className="flex items-center gap-3">
-            <AlertTriangle className="h-7 w-7" />
-            <DialogTitle className="text-2xl font-bold">
-              A compassionate next step
-            </DialogTitle>
-          </div>
-          <DialogDescription className="text-destructive-foreground/95 text-base mt-2">
-            Based on clinical markers, we recommend a comprehensive neurological
-            evaluation. Please contact a local specialist.
-          </DialogDescription>
-        </div>
-
-        <div className="px-6 py-5">
-          <div className="flex items-center gap-2 text-navy">
-            <Stethoscope className="h-5 w-5" />
-            <h4 className="text-lg font-bold">Specialists near you</h4>
-          </div>
-          <ul className="mt-4 space-y-3">
-            {SPECIALISTS.map((s) => (
-              <li
-                key={s.phone}
-                className="rounded-xl border border-border bg-secondary/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-              >
-                <div>
-                  <div className="text-lg font-bold text-navy">{s.name}</div>
-                  <div className="text-base text-navy/80">{s.title}</div>
-                  <div className="text-sm text-muted-foreground">{s.affiliation}</div>
-                </div>
-                <a
-                  href={`tel:${s.phone.replace(/[^\d+]/g, "")}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-amber text-amber-foreground px-5 py-3 text-base font-bold hover:bg-amber/90 transition whitespace-nowrap"
-                  aria-label={`Call ${s.name} at ${s.phone}`}
-                >
-                  <Phone className="h-5 w-5" />
-                  {s.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm text-muted-foreground">
-            VitaMove does not provide medical diagnosis. This alert is informational
-            and meant to support your conversation with a qualified clinician.
-          </p>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <div className="mt-6 rounded-xl border-2 border-navy/20 bg-secondary/40 p-5 sm:p-6">
+      <div className="flex items-center gap-2 text-navy">
+        <Stethoscope className="h-6 w-6" />
+        <h4 className="text-xl font-bold">Suggested next step</h4>
+      </div>
+      <p className="mt-3 text-base text-navy/85">
+        Your answers show a pattern that is worth discussing with a doctor. Consider:
+      </p>
+      <ul className="mt-3 list-disc pl-6 space-y-2 text-base text-navy/85">
+        <li>Booking a visit with your family doctor and sharing these answers.</li>
+        <li>Asking for a referral to a neurologist, ideally one who sees movement disorders.</li>
+        <li>Bringing your VitaMove dashboard and exercise results to the appointment.</li>
+      </ul>
+      <p className="mt-4 text-sm text-muted-foreground">
+        VitaMove does not provide medical diagnosis. This screener is informational and meant to
+        support your conversation with a qualified clinician.
+      </p>
+    </div>
   );
 }
 

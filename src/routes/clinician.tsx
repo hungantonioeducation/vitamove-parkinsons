@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertTriangle, Download, FileText, CalendarCheck, BarChart3, Target } from "lucide-react";
+import { AlertTriangle, Download, FileText, HeartPulse, BarChart3, Target } from "lucide-react";
 
 export const Route = createFileRoute("/clinician")({
   head: () => ({
@@ -83,36 +83,35 @@ function ExerciseTargets() {
   );
 }
 
-// ---- Chart 2: Adherence heatmap ---------------------------------------------
-function AdherenceHeatmap() {
-  const rng = (seed: number) => {
-    let s = seed;
-    return () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  };
-  const rand = rng(42);
-  const cells = Array.from({ length: 30 }, () => Math.floor(rand() * 4)); // 0..3
-  const colors = ["#e2e8f0", "#a7f3d0", "#4ade80", "#15803d"];
-  const labels = ["None", "Partial", "On track", "Full"];
+// ---- Chart 2: "What hurts most today?" symptom focus -----------------------
+// Counts of the triage options patients pick on the dashboard. Demo values.
+const SYMPTOM_FOCUS = [
+  { label: "Stiff Joints", count: 9, note: "Suggests movement therapy" },
+  { label: "Tremors", count: 6, note: "Suggests the medication checklist" },
+  { label: "Low Energy", count: 4, note: "Suggests the daily symptom log" },
+];
+function SymptomFocus() {
+  const max = Math.max(...SYMPTOM_FOCUS.map((s) => s.count));
   return (
-    <div>
-      <div className="grid grid-cols-10 gap-1.5">
-        {cells.map((c, i) => (
-          <div
-            key={i}
-            title={`Day ${i + 1}: ${labels[c]}`}
-            className="aspect-square rounded-md border border-border/50"
-            style={{ background: colors[c] }}
-          />
-        ))}
-      </div>
-      <div className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
-        <span>Less</span>
-        {colors.map((c, i) => (
-          <span key={i} className="h-4 w-4 rounded" style={{ background: c }} aria-label={labels[i]} />
-        ))}
-        <span>More</span>
-      </div>
-    </div>
+    <ul className="space-y-5">
+      {SYMPTOM_FOCUS.map((s) => (
+        <li key={s.label}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="font-bold text-navy">{s.label}</span>
+            <span className="text-sm font-bold text-navy tabular-nums">{s.count} days</span>
+          </div>
+          <div className="mt-2 h-4 rounded-full bg-secondary">
+            <div
+              className="h-4 rounded-full bg-navy"
+              style={{ width: `${(s.count / max) * 100}%` }}
+              role="img"
+              aria-label={`${s.label}: ${s.count} days`}
+            />
+          </div>
+          <div className="mt-1 text-sm text-muted-foreground">{s.note}</div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -165,10 +164,14 @@ function ClinicianPage() {
 
         <div className="rounded-2xl border border-border bg-card p-6">
           <header className="flex items-center gap-2 mb-3">
-            <CalendarCheck className="h-5 w-5 text-navy" />
-            <h2 className="text-xl font-bold text-navy">Daily Exercise &amp; Medication Adherence</h2>
+            <HeartPulse className="h-5 w-5 text-navy" />
+            <h2 className="text-xl font-bold text-navy">What Hurts Most Today?</h2>
+            <span className="ml-auto text-sm text-muted-foreground">Last 14 days</span>
           </header>
-          <AdherenceHeatmap />
+          <SymptomFocus />
+          <p className="mt-4 text-sm text-muted-foreground">
+            How often patients chose each option on the dashboard triage.
+          </p>
         </div>
 
         <div className="rounded-2xl border border-border bg-card p-6">

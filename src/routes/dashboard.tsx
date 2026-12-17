@@ -55,6 +55,8 @@ function Dashboard() {
     setDone((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const doneCount = TASKS.filter((t) => done[t.id]).length;
+
   const recommendedId =
     focus ? TRIAGE.find((t) => t.id === focus)?.recommends ?? null : null;
 
@@ -101,72 +103,83 @@ function Dashboard() {
         </div>
       </section>
 
-      {/* Today's Plan */}
-      <section className="mt-8">
-        <h2 className="text-2xl font-bold text-navy">Today's Plan</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+      {/* Today's Plan — checklist */}
+      <section className="mt-8 rounded-2xl bg-card border border-border shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
+          <h2 className="text-2xl font-bold text-navy">Today's Plan</h2>
+          <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-navy" aria-live="polite">
+            {doneCount} of {TASKS.length} done
+          </span>
+        </div>
+        <div className="px-2 py-1 sm:px-4" role="list">
           {TASKS.map((task) => {
             const isDone = done[task.id];
             const highlighted = recommendedId === task.id;
             const isMovement = task.id === "movement";
-            const cardClass = `group w-full text-left rounded-2xl border-2 p-5 transition shadow-sm block ${
-              isDone
-                ? "bg-leaf/15 border-leaf"
-                : highlighted
-                  ? "bg-amber/15 border-amber ring-4 ring-amber/30 animate-scale-in"
-                  : "bg-card border-border hover:border-navy"
+            const rowClass = `flex items-center gap-4 rounded-xl px-3 py-4 sm:px-4 transition ${
+              highlighted ? "bg-amber/10" : "hover:bg-secondary/60"
             }`;
-            const inner = (
-              <div className="flex items-start gap-4">
-                <div className={`h-12 w-12 rounded-xl flex items-center justify-center shrink-0 ${
-                  isDone ? "bg-leaf text-white" : highlighted ? "bg-amber text-amber-foreground" : "bg-navy text-navy-foreground"
-                }`}>
-                  {isDone && !isMovement ? <Check className="h-6 w-6" /> : <task.icon className="h-6 w-6" />}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-lg font-bold text-navy">{task.title}</h3>
-                    {highlighted && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber text-amber-foreground">
-                        Recommended
-                      </span>
-                    )}
-                    {isMovement && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-leaf text-white">
-                        Live AI Hub →
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-base text-muted-foreground">{task.desc}</p>
-                  <div className="mt-2 text-sm font-semibold text-navy/70">
-                    {isMovement
-                      ? "Open the AI Movement & Dance Therapy Hub"
-                      : isDone
-                        ? "✓ Completed"
-                        : "Tap to mark complete"}
-                  </div>
-                </div>
-              </div>
+            const box = (
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 ${
+                  isDone ? "border-leaf bg-leaf text-white" : "border-navy bg-card text-transparent"
+                }`}
+                aria-hidden
+              >
+                <Check className="h-5 w-5" strokeWidth={3} />
+              </span>
+            );
+            const text = (
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className={`text-lg font-bold ${isDone ? "text-navy/60 line-through" : "text-navy"}`}>
+                    {task.title}
+                  </span>
+                  {highlighted && (
+                    <span className="rounded-full bg-amber px-2 py-0.5 text-xs font-bold text-amber-foreground">
+                      Recommended
+                    </span>
+                  )}
+                  {isMovement && (
+                    <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">
+                      Live AI Hub →
+                    </span>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-base text-muted-foreground">{task.desc}</span>
+              </span>
+            );
+            const icon = (
+              <task.icon
+                className={`h-6 w-6 shrink-0 ${isDone ? "text-leaf" : "text-navy/70"}`}
+                aria-hidden
+              />
             );
             return (
-              <li key={task.id}>
+              <div key={task.id} role="listitem" className="border-b border-border last:border-b-0">
                 {isMovement ? (
-                  <Link to="/therapy" className={cardClass}>
-                    {inner}
+                  <Link to="/therapy" className={rowClass}>
+                    {box}
+                    {text}
+                    {icon}
                   </Link>
                 ) : (
                   <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={isDone}
                     onClick={() => toggleTask(task.id)}
-                    aria-pressed={isDone}
-                    className={cardClass}
+                    className={`${rowClass} w-full text-left`}
                   >
-                    {inner}
+                    {box}
+                    {text}
+                    {icon}
                   </button>
                 )}
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </div>
       </section>
     </div>
   );

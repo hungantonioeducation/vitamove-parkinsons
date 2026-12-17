@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Camera, CameraOff, Hand, Move, Music, Sparkles } from "lucide-react";
+import { ArrowLeft, Camera, CameraOff, Hand, Move, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import seatPunchesVideo from "@/assets/demo/seat-punches.mp4";
 import chestOpenerVideo from "@/assets/demo/chest-opener.mp4";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/therapy")({
   component: TherapyHub,
 });
 
-type ExId = "hand" | "lsvt" | "rhythm";
+type ExId = "hand" | "lsvt";
 type Triple = [number, number, number];
 
 type Exercise = {
@@ -78,22 +78,6 @@ const EXERCISES: Exercise[] = [
     alertMsg: (a) => `Lift your arms higher toward the ceiling! (Current: ${a}°)`,
     successMsg: "Full reach achieved! (+10 Stars)",
     note: "Measures hip → shoulder → elbow angle. Reach both arms up to the ceiling.",
-  },
-  {
-    id: "rhythm",
-    title: "Fluid Rhythm Step",
-    target: "Gait & Freezing Control",
-    icon: Music,
-    video: null,
-    demoCaption: "Demo video coming soon.",
-    angleLabel: "Knee Angle",
-    joints: [23, 25, 27],
-    // Placeholder thresholds: not clinically validated, review before use.
-    alertBelow: 100,
-    targetAbove: 160,
-    alertMsg: (a) => `Take a slightly larger step and keep the beat. (Current: ${a}°)`,
-    successMsg: "Rhythmic step completed safely. (+10 Stars)",
-    note: "Measures hip → knee → ankle angle. Thresholds are placeholders pending clinical review.",
   },
 ];
 

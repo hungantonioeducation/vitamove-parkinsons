@@ -15,7 +15,6 @@ const AVATARS = [
   { id: "sun", label: "Sun", color: "bg-amber" },
 ];
 const SKINS = [
-  { id: "parker", label: "Parker Cap", cost: 100, emoji: "🧢" },
   { id: "santa", label: "Santa Parker", cost: 200, emoji: "🎅" },
   { id: "chinese", label: "Chinese Parker", cost: 300, emoji: "🧧" },
   { id: "swaggy", label: "Swaggy Parker", cost: 400, emoji: "😎" },

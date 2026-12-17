@@ -69,7 +69,7 @@ function Index() {
           <img
             src={heroLogo}
             alt="VitaMove Parkinson's"
-            className="w-full max-w-sm"
+            className="w-full max-w-xl"
           />
         </div>
       </section>

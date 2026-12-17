@@ -40,8 +40,8 @@ const DOCTOR_LINE = "I can't give medical advice, and VitaMove doesn't diagnose 
 // Checked in order. Emergencies come first, then anything medical goes to a doctor.
 const RULES: Rule[] = [
   {
-    words: ["fell", "fall", "fallen", "chest pain", "can't breathe", "cannot breathe", "trouble breathing", "stroke", "faint", "unconscious", "seizure", "bleeding", "suicid", "hurt myself", "end my life", "overdose"],
-    zh: ["跌倒", "跌了", "摔倒", "胸痛", "呼吸困難", "喘不過氣", "中風", "暈倒", "昏倒", "失去知覺", "抽搐", "流血", "自殺", "傷害自己", "不想活", "過量"],
+    words: ["fell", "fall", "fallen", "chest pain", "can't breathe", "cannot breathe", "trouble breathing", "stroke", "faint", "unconscious", "seizure", "bleeding", "suicid", "hurt myself", "end my life", "overdose", "heart attack", "chest tight", "collapsed", "collapse", "passed out", "not breathing", "choking", "can't speak", "cannot speak", "slurred", "face drooping", "sudden weakness", "can't move", "cannot move", "severe headache", "unresponsive", "not responding", "heavy bleeding", "won't wake", "wont wake", "overdosed", "took too many", "want to die", "kill myself"],
+    zh: ["跌倒", "跌了", "摔倒", "胸痛", "呼吸困難", "喘不過氣", "中風", "暈倒", "昏倒", "失去知覺", "抽搐", "流血", "自殺", "傷害自己", "不想活", "過量", "心臟病", "心臟", "胸口緊", "暈", "昏", "不省人事", "失去意識", "無反應", "不能呼吸", "沒有呼吸", "窒息", "說話困難", "口齒不清", "不能說話", "突然無力", "手腳無力", "嚴重頭痛", "大量出血", "吃太多藥", "不想活了", "想死", "救命", "救護車"],
     reply: {
       urgent: true,
       text: "If this is an emergency, call 999 now. If you have fallen, are injured, or feel very unwell, get medical help straight away. Please don't wait for an app to tell you what to do.",

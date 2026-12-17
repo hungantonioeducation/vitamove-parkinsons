@@ -50,7 +50,7 @@ function CommunityPage() {
       </header>
 
       {/* Sub-tabs */}
-      <div role="tablist" className="inline-flex rounded-xl border-2 border-navy p-1 bg-card">
+      <div role="tablist" className="inline-flex max-w-full flex-wrap rounded-xl border-2 border-navy p-1 bg-card">
         <button
           role="tab"
           aria-selected={tab === "leaderboard"}
@@ -97,18 +97,18 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
 
   return (
     <section className="rounded-2xl border border-border bg-card overflow-hidden">
-      <div className="grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-3 bg-secondary/60 text-sm font-bold text-navy uppercase tracking-wide">
+      <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-3 bg-secondary/60 text-sm font-bold text-navy uppercase tracking-wide">
         <span>Rank</span>
         <span>Member</span>
-        <span>Streak</span>
-        <span>Stars</span>
+        <span className="hidden sm:block">Streak</span>
+        <span className="hidden sm:block">Stars</span>
         <span className="sr-only">Action</span>
       </div>
       <ul>
         {LEADERBOARD.map((m, i) => (
           <li
             key={m.username}
-            className="grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-4 border-t border-border"
+            className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 px-5 py-4 border-t border-border"
           >
             <span className="text-2xl font-bold text-navy w-8 text-center tabular-nums">#{i + 1}</span>
             <div className="flex items-center gap-3 min-w-0">
@@ -118,12 +118,16 @@ function Leaderboard({ onEncourage }: { onEncourage: (msg: string) => void }) {
               <div className="min-w-0">
                 <div className="font-bold text-navy truncate">{m.username}</div>
                 <div className="text-sm text-muted-foreground capitalize">{m.skin} skin</div>
+                <div className="mt-1 flex flex-wrap gap-3 text-sm font-bold sm:hidden">
+                  <span className="text-flame">{m.streak}d streak</span>
+                  <span className="text-navy">{m.stars} stars</span>
+                </div>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 font-bold text-flame">
+            <span className="hidden sm:inline-flex items-center gap-1 font-bold text-flame">
               <Flame className="h-5 w-5" /> {m.streak}d
             </span>
-            <span className="inline-flex items-center gap-1 font-bold text-navy tabular-nums">
+            <span className="hidden sm:inline-flex items-center gap-1 font-bold text-navy tabular-nums">
               <Star className="h-5 w-5 fill-amber text-amber" /> {m.stars}
             </span>
             <button
